@@ -1,0 +1,36 @@
+---
+import Hero from '../../components/sections/Hero.astro';
+import PartnerBlock from '../../components/sections/PartnerBlock.astro';
+import CTAButton from '../../components/common/CTAButton.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Partnering with Tourism Ireland"
+  description="Co-marketing AquaStays under Ireland's sustainable and eco tourism positioning."
+>
+  <Hero eyebrow="Tourism Ireland" title="A verifiable, fully electric product" compact />
+
+  <section class="mx-auto max-w-4xl px-6 py-16">
+    <p class="text-muted">
+      Visitors increasingly choose destinations and operators on their sustainability credentials. AquaStays gives
+      Ireland a fully verifiable, fully electric holiday product to lead with — positioned alongside the Wild
+      Atlantic Way and Ireland's Ancient East as a distinct eco-tourism destination.
+    </p>
+
+    <div class="mt-10 space-y-6">
+      <PartnerBlock icon="ic_economy" title="Co-marketing support">
+        Under Ireland's sustainable and eco tourism positioning, reaching both Irish staycationers and
+        international visitors planning a car-free, emissions-free trip.
+      </PartnerBlock>
+      <PartnerBlock icon="ic_zero_emission" title="A credible zero-emission story">
+        Not offsets — a product that's verifiably electric from arrival transfer to departure, built to support
+        Ireland's Climate Action Plan targets.
+      </PartnerBlock>
+    </div>
+
+    <div class="mt-12 text-center">
+      <CTAButton href="/contact">Get in Touch</CTAButton>
+    </div>
+  </section>
+</BaseLayout>

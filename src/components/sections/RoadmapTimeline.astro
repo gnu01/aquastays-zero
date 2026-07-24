@@ -1,0 +1,47 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  phases: CollectionEntry<'roadmapPhases'>[];
+}
+
+const { phases } = Astro.props;
+const sorted = [...phases].sort((a, b) => a.data.order - b.data.order);
+
+const statusStyles: Record<string, string> = {
+  upcoming: 'bg-muted/10 text-muted',
+  inProgress: 'bg-gold/15 text-gold',
+  complete: 'bg-green/15 text-green',
+};
+---
+
+<div class="grid gap-6 md:grid-cols-3">
+  {
+    sorted.map((phase, i) => (
+      <div class="relative flex flex-col rounded-2xl bg-white p-8 shadow-sm ring-1 ring-black/5">
+        <span class="flex h-10 w-10 items-center justify-center rounded-full bg-navy font-serif text-lg font-semibold text-white">
+          {i + 1}
+        </span>
+        <h3 class="mt-5 font-serif text-xl font-semibold text-navy">{phase.data.label}</h3>
+        <p class="text-sm font-medium text-teal">{phase.data.year}</p>
+        <ul class="mt-4 space-y-1 text-sm text-muted">
+          {phase.data.waterways.map((w) => (
+            <li>• {w}</li>
+          ))}
+        </ul>
+        <span
+          class:list={[
+            'mt-5 inline-block w-fit rounded-full px-3 py-1 text-xs font-medium',
+            statusStyles[phase.data.status],
+          ]}
+        >
+          {phase.data.status === 'inProgress'
+            ? 'In Progress'
+            : phase.data.status === 'complete'
+              ? 'Complete'
+              : 'Upcoming'}
+        </span>
+      </div>
+    ))
+  }
+</div>

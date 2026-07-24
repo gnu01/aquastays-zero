@@ -1,0 +1,23 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Icon from '../common/Icon.astro';
+
+interface Props {
+  mode: CollectionEntry<'transferModes'>;
+}
+
+const { mode } = Astro.props;
+---
+
+<div class="flex flex-col rounded-2xl bg-white p-8 shadow-sm ring-1 ring-black/5">
+  <div class="flex h-14 w-14 items-center justify-center rounded-full bg-navy/5">
+    <Icon name={mode.data.icon as any} alt="" size={28} />
+  </div>
+  <h3 class="mt-5 font-serif text-xl font-semibold text-navy">{mode.data.label}</h3>
+  <p class="mt-3 text-sm text-muted">{mode.data.summary}</p>
+  {
+    mode.data.zeroEmissionNotes && (
+      <p class="mt-4 text-xs font-medium text-green">{mode.data.zeroEmissionNotes}</p>
+    )
+  }
+</div>

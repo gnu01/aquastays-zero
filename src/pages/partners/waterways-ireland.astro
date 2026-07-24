@@ -1,0 +1,37 @@
+---
+import Hero from '../../components/sections/Hero.astro';
+import PartnerBlock from '../../components/sections/PartnerBlock.astro';
+import CTAButton from '../../components/common/CTAButton.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Partnering with Waterways Ireland"
+  description="Mooring and foreshore access, operator introductions, and charging partnerships for the AquaStays pilot."
+>
+  <Hero eyebrow="Waterways Ireland" title="An under-used asset, ready for a new use case" compact />
+
+  <section class="mx-auto max-w-4xl px-6 py-16">
+    <p class="text-muted">
+      Waterways Ireland manages almost 1,000km of navigable canals and rivers — much of it quiet outside peak
+      boating season. AquaStays proposes a pilot phase on one waterway system, growing hub by hub as it proves out.
+    </p>
+
+    <div class="mt-10 space-y-6">
+      <PartnerBlock icon="ic_anchor" title="Mooring & foreshore access">
+        For a small pilot fleet of 3–5 pods on an agreed stretch of waterway.
+      </PartnerBlock>
+      <PartnerBlock icon="ic_greenblue" title="Operator introductions">
+        To angling, cycling and greenway operators for bundled activity packages that connect directly to
+        infrastructure already in place — towpaths, angling stretches and blueway trails.
+      </PartnerBlock>
+      <PartnerBlock icon="ic_charging" title="Charging & hire partnerships">
+        Support engaging EV charging, car-hire and boat-hire partners for end-to-end electric journeys.
+      </PartnerBlock>
+    </div>
+
+    <div class="mt-12 text-center">
+      <CTAButton href="/contact">Get in Touch</CTAButton>
+    </div>
+  </section>
+</BaseLayout>

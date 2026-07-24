@@ -1,0 +1,67 @@
+---
+import Hero from '../components/sections/Hero.astro';
+import PartnerBlock from '../components/sections/PartnerBlock.astro';
+import CTAButton from '../components/common/CTAButton.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const steps = [
+  {
+    icon: 'ic_plane' as const,
+    title: 'Land at Dublin or Shannon',
+    body: 'Flights are the one leg of the trip that isn’t on our books — everything from touchdown onward is electric.',
+  },
+  {
+    icon: 'ic_car' as const,
+    title: 'Collect an electric hire car',
+    body: 'Airport-to-waterway transfer arranged through partner EV hire operators, straight to your first hub.',
+  },
+  {
+    icon: 'ic_pod' as const,
+    title: 'Check into a solar-powered pod',
+    body: 'Floating accommodation moored on the water, running on solar power with a near-zero operating footprint.',
+  },
+  {
+    icon: 'ic_boat' as const,
+    title: 'Swap to an electric boat',
+    body: 'Cruise, fish, or explore the blueways with charging built into the mooring.',
+  },
+  {
+    icon: 'ic_cycling' as const,
+    title: 'Cycle or walk between hubs',
+    body: 'Connecting greenways link many hubs directly — the transfer can be the activity itself.',
+  },
+  {
+    icon: 'ic_check' as const,
+    title: 'Return and fly home',
+    body: 'Zero tailpipe emissions across every mile on Irish soil and water, from arrival transfer to departure.',
+  },
+];
+---
+
+<BaseLayout title="How It Works" description="A fully electric journey across Ireland's waterways, from arrival transfer to departure.">
+  <Hero
+    eyebrow="How It Works"
+    title="A fully electric week in Ireland"
+    subtitle="Flights excluded — every mile on Irish soil and water is electric, from arrival transfer to departure."
+    compact
+  />
+
+  <section class="mx-auto max-w-5xl px-6 py-20">
+    <div class="space-y-6">
+      {
+        steps.map((step, i) => (
+          <PartnerBlock icon={step.icon} title={`${i + 1}. ${step.title}`}>
+            {step.body}
+          </PartnerBlock>
+        ))
+      }
+    </div>
+
+    <div class="mt-14 rounded-2xl bg-navy px-8 py-10 text-center text-white">
+      <p class="font-serif text-2xl font-semibold">100% electric, once you've landed.</p>
+      <div class="mt-6">
+        <CTAButton href="/waitlist">Join the Waitlist</CTAButton>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

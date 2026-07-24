@@ -1,0 +1,21 @@
+---
+import Hero from '../components/sections/Hero.astro';
+import WaitlistForm from '../components/sections/WaitlistForm.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Join the Waitlist"
+  description="Be first to hear when the AquaStays pilot fleet opens for booking on the Shannon."
+>
+  <Hero
+    eyebrow="Waitlist"
+    title="Be first onto the water"
+    subtitle="The pilot fleet launches on the Shannon in Year 1. Sign up and we'll let you know as soon as booking opens."
+    compact
+  />
+
+  <section class="mx-auto max-w-xl px-6 py-20">
+    <WaitlistForm />
+  </section>
+</BaseLayout>

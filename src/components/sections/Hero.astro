@@ -1,0 +1,55 @@
+---
+import CTAButton from '../common/CTAButton.astro';
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  subtitle?: string;
+  ctaHref?: string;
+  ctaLabel?: string;
+  secondaryHref?: string;
+  secondaryLabel?: string;
+  compact?: boolean;
+}
+
+const {
+  eyebrow,
+  title,
+  subtitle,
+  ctaHref,
+  ctaLabel,
+  secondaryHref,
+  secondaryLabel,
+  compact = false,
+} = Astro.props;
+---
+
+<section
+  class:list={[
+    'relative overflow-hidden bg-navy text-white',
+    compact ? 'py-20' : 'py-28 md:py-36',
+  ]}
+>
+  <div
+    class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,var(--color-teal)_0%,transparent_55%)] opacity-40"
+  >
+  </div>
+  <div class="relative mx-auto max-w-4xl px-6 text-center">
+    {eyebrow && (
+      <p class="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-gold">{eyebrow}</p>
+    )}
+    <h1 class="font-serif text-4xl font-semibold leading-tight md:text-6xl">{title}</h1>
+    {subtitle && <p class="mx-auto mt-6 max-w-2xl text-lg text-white/80">{subtitle}</p>}
+
+    {(ctaHref || secondaryHref) && (
+      <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
+        {ctaHref && ctaLabel && <CTAButton href={ctaHref}>{ctaLabel}</CTAButton>}
+        {secondaryHref && secondaryLabel && (
+          <CTAButton href={secondaryHref} variant="ghost">
+            {secondaryLabel}
+          </CTAButton>
+        )}
+      </div>
+    )}
+  </div>
+</section>

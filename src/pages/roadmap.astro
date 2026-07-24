@@ -1,0 +1,19 @@
+---
+import { getCollection } from 'astro:content';
+import Hero from '../components/sections/Hero.astro';
+import RoadmapTimeline from '../components/sections/RoadmapTimeline.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const phases = await getCollection('roadmapPhases');
+---
+
+<BaseLayout
+  title="Roadmap"
+  description="A phased rollout of AquaStays' zero-emission waterway network — proven before it scales."
+>
+  <Hero eyebrow="Roadmap" title="A phased rollout, proven before it scales" compact />
+
+  <section class="mx-auto max-w-6xl px-6 py-20">
+    <RoadmapTimeline phases={phases} />
+  </section>
+</BaseLayout>

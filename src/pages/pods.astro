@@ -1,0 +1,58 @@
+---
+import { Image } from 'astro:assets';
+import podScene from '../assets/images/pod_scene.png';
+import Hero from '../components/sections/Hero.astro';
+import PartnerBlock from '../components/sections/PartnerBlock.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const features = [
+  {
+    icon: 'ic_solar' as const,
+    title: 'Solar powered',
+    body: 'Dockside EV and electric-boat charging points, with no diesel generators.',
+  },
+  {
+    icon: 'ic_produce' as const,
+    title: 'Local produce',
+    body: 'Farm-sourced ingredients from nearby growers, delivered dockside.',
+  },
+  {
+    icon: 'ic_charging' as const,
+    title: 'All-electric galley',
+    body: 'Compact all-electric galley, heating and hot water.',
+  },
+  {
+    icon: 'ic_eco' as const,
+    title: 'Water treatment on board',
+    body: 'Grey and black water treated on board, protecting water quality along the route.',
+  },
+];
+---
+
+<BaseLayout
+  title="The Pod"
+  description="Inside the AquaStays pod: solar power and local produce, built in."
+>
+  <Hero eyebrow="The Product" title="Inside the AquaStays pod" subtitle="Solar power and local produce, built in." compact />
+
+  <section class="mx-auto max-w-5xl px-6 py-16">
+    <Image src={podScene} alt="Illustrative concept of an AquaStays solar-powered pod moored on a waterway" class="w-full rounded-2xl" />
+    <p class="mt-3 text-center text-xs text-muted">Illustrative concept — not a final engineering design.</p>
+
+    <div class="mt-14 space-y-6">
+      {
+        features.map((feature) => (
+          <PartnerBlock icon={feature.icon} title={feature.title}>
+            {feature.body}
+          </PartnerBlock>
+        ))
+      }
+    </div>
+
+    <div class="mt-14 rounded-2xl bg-white p-8 text-center shadow-sm ring-1 ring-black/5">
+      <p class="text-sm text-muted">
+        Pods aren't bookable yet — the pilot fleet launches on the Shannon in Year 1. Join the waitlist to hear first.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,95 @@
+---
+import Hero from '../components/sections/Hero.astro';
+import PartnerBlock from '../components/sections/PartnerBlock.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const claims = [
+  {
+    icon: 'ic_solar' as const,
+    title: 'Solar-powered pods',
+    body: 'No diesel generators on the water. Each pod runs on its own solar array, with dockside EV and electric-boat charging built in.',
+  },
+  {
+    icon: 'ic_produce' as const,
+    title: 'Farm-to-boat produce',
+    body: 'Local produce sourced from growers and producers along each route, delivered dockside rather than trucked in.',
+  },
+  {
+    icon: 'ic_eco' as const,
+    title: 'Low-impact by design',
+    body: 'Grey and black water treated on board, minimal noise, minimal wake — protecting water quality along the route.',
+  },
+  {
+    icon: 'ic_electrified_journey' as const,
+    title: 'Electrified journeys',
+    body: 'Hire car, boat hire, and pod-to-pod transfers are all electric or human-powered. No tailpipe emissions on Irish soil or water.',
+  },
+];
+
+const impact = [
+  {
+    icon: 'ic_co2' as const,
+    title: 'Environmental',
+    body: 'Zero tailpipe emissions across the guest journey — pod, car and boat. No diesel generators on the water.',
+  },
+  {
+    icon: 'ic_jobs' as const,
+    title: 'Local economy',
+    body: 'Spend flows directly to waterway towns, producers, angling guides and activity operators along each route.',
+  },
+  {
+    icon: 'ic_economy' as const,
+    title: 'National positioning',
+    body: 'A verifiable, fully electric product that puts Ireland ahead on sustainable tourism credentials.',
+  },
+];
+---
+
+<BaseLayout
+  title="Sustainability"
+  description="What zero-emission actually means for an AquaStays trip — and what's explicitly excluded."
+>
+  <Hero
+    eyebrow="Sustainability"
+    title="What “zero-emission” actually means"
+    subtitle="Ireland's Climate Action Plan targets a 51% cut in emissions by 2030. We're building a credible, visible zero-emission product — not offsets."
+    compact
+  />
+
+  <section class="mx-auto max-w-5xl px-6 py-20">
+    <h2 class="font-serif text-3xl font-semibold text-navy">The claims, in detail</h2>
+    <div class="mt-8 space-y-6">
+      {
+        claims.map((claim) => (
+          <PartnerBlock icon={claim.icon} title={claim.title}>
+            {claim.body}
+          </PartnerBlock>
+        ))
+      }
+    </div>
+
+    <div class="mt-10 rounded-2xl bg-white p-8 shadow-sm ring-1 ring-black/5">
+      <h3 class="font-serif text-xl font-semibold text-navy">What's excluded</h3>
+      <p class="mt-3 text-sm text-muted">
+        Flights to and from Ireland are not part of the zero-emission claim. Every mile from arrival transfer to
+        departure — car, boat, pod, and pod-to-pod transfers — is electric or human-powered.
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-white py-20">
+    <div class="mx-auto max-w-5xl px-6">
+      <h2 class="font-serif text-3xl font-semibold text-navy">Why it matters</h2>
+      <div class="mt-8 grid gap-6 md:grid-cols-3">
+        {
+          impact.map((item) => (
+            <div class="rounded-2xl bg-light-bg p-6">
+              <h3 class="font-serif text-lg font-semibold text-navy">{item.title}</h3>
+              <p class="mt-2 text-sm text-muted">{item.body}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

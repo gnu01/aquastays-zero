@@ -1,0 +1,36 @@
+---
+import { getCollection } from 'astro:content';
+import Hero from '../../components/sections/Hero.astro';
+import RoadmapTimeline from '../../components/sections/RoadmapTimeline.astro';
+import CTAButton from '../../components/common/CTAButton.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const phases = await getCollection('roadmapPhases');
+---
+
+<BaseLayout
+  title="Investors"
+  description="AquaStays' phased roadmap and pilot — informational overview, not an offer or solicitation."
+>
+  <Hero eyebrow="Investors" title="A phased rollout, proven before it scales" compact />
+
+  <section class="mx-auto max-w-5xl px-6 py-16">
+    <p class="text-muted">
+      AquaStays is building a zero-emission waterway holiday network in phases, starting with a small pilot fleet
+      on the Shannon. The overview below outlines the roadmap and what the pilot phase involves.
+    </p>
+
+    <div class="mt-10">
+      <RoadmapTimeline phases={phases} />
+    </div>
+
+    <div class="mt-12 rounded-2xl bg-light-bg p-6 text-xs text-muted">
+      This page is provided for general information only and does not constitute an offer, solicitation, or
+      recommendation to invest. Please contact us directly to discuss the project.
+    </div>
+
+    <div class="mt-10 text-center">
+      <CTAButton href="/contact">Get in Touch</CTAButton>
+    </div>
+  </section>
+</BaseLayout>

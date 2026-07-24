@@ -1,0 +1,44 @@
+---
+import Hero from '../components/sections/Hero.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const faqs = [
+  {
+    q: 'Can I book a pod today?',
+    a: "Not yet. The pilot fleet of 3–5 pods launches on the Shannon in Year 1. Join the waitlist and we'll let you know the moment booking opens.",
+  },
+  {
+    q: 'Is the whole trip really zero-emission?',
+    a: 'Everything from your arrival transfer to departure is electric or human-powered — hire car, boat, pod, and pod-to-pod transfers. Flights to and from Ireland are not included in that claim.',
+  },
+  {
+    q: 'Do I need to hire a car?',
+    a: "No. You can choose a chauffeured transfer, a self-drive electric hire car, or make the transfer itself the activity — walking or cycling between connected hubs."
+  },
+  {
+    q: 'What waterway does the pilot cover?',
+    a: 'The Shannon Navigation, the primary north–south spine of the network. Additional waterways follow in later phases.',
+  },
+  {
+    q: 'Are activities included in the price?',
+    a: "Pricing hasn't been finalised ahead of the pilot. Activities are pre-booked as part of your itinerary rather than a pay-as-you-go option.",
+  },
+];
+---
+
+<BaseLayout title="FAQ" description="Answers to common questions about AquaStays' zero-emission waterway holidays.">
+  <Hero eyebrow="FAQ" title="Common questions" compact />
+
+  <section class="mx-auto max-w-3xl px-6 py-16">
+    <dl class="space-y-8">
+      {
+        faqs.map((item) => (
+          <div class="border-b border-black/10 pb-8">
+            <dt class="font-serif text-lg font-semibold text-navy">{item.q}</dt>
+            <dd class="mt-2 text-sm text-muted">{item.a}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+</BaseLayout>

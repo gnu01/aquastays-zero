@@ -1,0 +1,50 @@
+---
+import { getCollection } from 'astro:content';
+import Hero from '../../components/sections/Hero.astro';
+import HubCard from '../../components/sections/HubCard.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const hubs = await getCollection('hubs');
+const byPhase = {
+  pilot: hubs.filter((h) => h.data.phase === 'pilot'),
+  expand: hubs.filter((h) => h.data.phase === 'expand'),
+  national: hubs.filter((h) => h.data.phase === 'national'),
+};
+---
+
+<BaseLayout
+  title="Waterways"
+  description="A phased network of solar-powered pods across Ireland's inland waterways."
+>
+  <Hero
+    eyebrow="The Network"
+    title="A phased network across Ireland's waterways"
+    subtitle="Pilot phase targets one waterway system and a small pod fleet before expanding hub to hub."
+    compact
+  />
+
+  <section class="mx-auto max-w-6xl px-6 py-20 space-y-16">
+    <div>
+      <h2 class="font-serif text-2xl font-semibold text-navy">Pilot</h2>
+      <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {byPhase.pilot.map((hub) => <HubCard hub={hub} />)}
+      </div>
+    </div>
+
+    <div>
+      <h2 class="font-serif text-2xl font-semibold text-navy">Expand</h2>
+      <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {byPhase.expand.map((hub) => <HubCard hub={hub} />)}
+      </div>
+    </div>
+
+    <div>
+      <h2 class="font-serif text-2xl font-semibold text-navy">National Network</h2>
+      <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {byPhase.national.map((hub) => <HubCard hub={hub} />)}
+      </div>
+    </div>
+
+    <p class="text-center text-xs text-muted">Illustrative network — indicative hubs, not to scale.</p>
+  </section>
+</BaseLayout>

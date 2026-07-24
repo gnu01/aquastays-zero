@@ -1,0 +1,21 @@
+---
+import Hero from '../components/sections/Hero.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Terms of Use" description="Terms of use for the AquaStays Zero website.">
+  <Hero eyebrow="Legal" title="Terms of Use" compact />
+
+  <section class="mx-auto max-w-3xl px-6 py-16 prose prose-p:text-muted max-w-none">
+    <p>
+      This is a placeholder terms of use for AquaStays Zero, published ahead of the pilot launch. Full booking
+      terms and conditions will be published once the pilot fleet opens for real reservations.
+    </p>
+    <p>
+      This website describes a product in development. Pod designs, routes, activities, and imagery are
+      illustrative concepts and subject to change. Nothing on this site constitutes a binding offer to sell
+      accommodation, activities, or transport.
+    </p>
+    <p>Questions about these terms can be sent via the <a href="/contact">contact page</a>.</p>
+  </section>
+</BaseLayout>

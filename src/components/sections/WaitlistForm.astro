@@ -1,0 +1,84 @@
+---
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+---
+
+<div class:list={['rounded-2xl bg-white p-8 shadow-sm ring-1 ring-black/5 sm:p-10', compact && 'p-6 sm:p-6']}>
+  {
+    !compact && (
+      <>
+        <h2 class="font-serif text-2xl font-semibold text-navy">Join the waitlist</h2>
+        <p class="mt-2 text-sm text-muted">
+          Be first to hear when the pilot fleet opens for booking on the Shannon.
+        </p>
+      </>
+    )
+  }
+
+  <form
+    name="waitlist"
+    method="POST"
+    data-netlify="true"
+    data-netlify-honeypot="bot-field"
+    action="/thank-you"
+    class="mt-6 space-y-4"
+  >
+    <input type="hidden" name="form-name" value="waitlist" />
+    <p class="hidden">
+      <label>
+        Don't fill this out if you're human: <input name="bot-field" />
+      </label>
+    </p>
+
+    <div>
+      <label for="name" class="block text-sm font-medium text-ink">Name</label>
+      <input
+        type="text"
+        id="name"
+        name="name"
+        autocomplete="name"
+        class="mt-1 w-full rounded-lg border border-black/10 px-4 py-2.5 text-sm focus:border-teal focus:outline-none focus:ring-1 focus:ring-teal"
+      />
+    </div>
+
+    <div>
+      <label for="email" class="block text-sm font-medium text-ink">Email</label>
+      <input
+        type="email"
+        id="email"
+        name="email"
+        required
+        autocomplete="email"
+        class="mt-1 w-full rounded-lg border border-black/10 px-4 py-2.5 text-sm focus:border-teal focus:outline-none focus:ring-1 focus:ring-teal"
+      />
+    </div>
+
+    <fieldset>
+      <legend class="block text-sm font-medium text-ink">I'm mostly interested as a...</legend>
+      <div class="mt-2 flex flex-col gap-2 sm:flex-row sm:gap-6">
+        <label class="flex items-center gap-2 text-sm text-muted">
+          <input type="radio" name="traveller_type" value="Irish staycationer" class="accent-teal" />
+          Irish staycationer
+        </label>
+        <label class="flex items-center gap-2 text-sm text-muted">
+          <input type="radio" name="traveller_type" value="International visitor" class="accent-teal" />
+          International visitor
+        </label>
+        <label class="flex items-center gap-2 text-sm text-muted">
+          <input type="radio" name="traveller_type" value="Partner or investor" class="accent-teal" />
+          Partner or investor
+        </label>
+      </div>
+    </fieldset>
+
+    <button
+      type="submit"
+      class="w-full rounded-full bg-gold px-6 py-3 font-semibold text-navy-dark transition-colors hover:bg-gold/90 sm:w-auto"
+    >
+      Join the Waitlist
+    </button>
+  </form>
+</div>

@@ -1,0 +1,22 @@
+---
+import Hero from '../components/sections/Hero.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Privacy Policy" description="How AquaStays handles the information you share with us.">
+  <Hero eyebrow="Legal" title="Privacy Policy" compact />
+
+  <section class="mx-auto max-w-3xl px-6 py-16 prose prose-p:text-muted max-w-none">
+    <p>
+      This is a placeholder privacy policy for AquaStays Zero, published ahead of the pilot launch. It will be
+      replaced with a full policy — covering what we collect via the waitlist and contact forms, how it's stored,
+      and your rights under GDPR — before the site handles any real customer bookings.
+    </p>
+    <p>
+      In the meantime: information submitted through the waitlist or contact forms on this site is used only to
+      respond to you and to notify you about the AquaStays pilot launch. It is not sold or shared with third
+      parties for marketing purposes.
+    </p>
+    <p>Questions about this policy can be sent via the <a href="/contact">contact page</a>.</p>
+  </section>
+</BaseLayout>

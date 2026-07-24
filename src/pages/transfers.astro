@@ -1,0 +1,31 @@
+---
+import { getCollection } from 'astro:content';
+import Hero from '../components/sections/Hero.astro';
+import TransferModeCard from '../components/sections/TransferModeCard.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const modes = await getCollection('transferModes');
+---
+
+<BaseLayout
+  title="Transfers"
+  description="How guests move between AquaStays pods — chauffeured, self-drive, or the transfer as the activity itself."
+>
+  <Hero
+    eyebrow="Getting Around"
+    title="Moving between pods, pre-booked"
+    subtitle="Transfers between hubs are booked as part of your trip, not a get-up-and-go choice on the day."
+    compact
+  />
+
+  <section class="mx-auto max-w-6xl px-6 py-20">
+    <div class="grid gap-6 md:grid-cols-3">
+      {modes.map((mode) => <TransferModeCard mode={mode} />)}
+    </div>
+
+    <p class="mt-10 text-center text-sm text-muted">
+      Every hub-to-hub connection lists which of these modes is available — see a hub's page on the
+      <a href="/waterways" class="font-medium text-teal underline">waterway network</a> for specifics.
+    </p>
+  </section>
+</BaseLayout>

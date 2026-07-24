@@ -1,0 +1,13 @@
+---
+import Hero from '../components/sections/Hero.astro';
+import CTAButton from '../components/common/CTAButton.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Thank You" description="You're on the AquaStays waitlist.">
+  <Hero eyebrow="Thank You" title="You're on the list" subtitle="We'll be in touch as soon as the pilot fleet opens for booking." compact />
+
+  <section class="mx-auto max-w-2xl px-6 py-16 text-center">
+    <CTAButton href="/">Back to Home</CTAButton>
+  </section>
+</BaseLayout>

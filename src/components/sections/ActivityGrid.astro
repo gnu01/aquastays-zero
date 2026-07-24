@@ -1,0 +1,38 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Icon from '../common/Icon.astro';
+
+interface Props {
+  activities: CollectionEntry<'activities'>[];
+}
+
+const { activities } = Astro.props;
+
+const modeLabels: Record<string, string> = {
+  selfGuided: 'Self-guided',
+  guided: 'Guided',
+  either: 'Self-guided or guided',
+};
+---
+
+<div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+  {
+    activities.map((activity) => (
+      <a
+        href={`/activities/${activity.id}`}
+        class="group flex flex-col rounded-2xl bg-white p-6 shadow-sm ring-1 ring-black/5 transition-shadow hover:shadow-md"
+      >
+        <div class="flex h-12 w-12 items-center justify-center rounded-full bg-light-bg">
+          <Icon name={activity.data.icon as any} alt="" size={24} />
+        </div>
+        <h3 class="mt-4 font-serif text-lg font-semibold text-navy group-hover:text-teal">
+          {activity.data.name}
+        </h3>
+        <p class="mt-2 text-sm text-muted">{activity.data.summary}</p>
+        <span class="mt-4 inline-block w-fit rounded-full bg-teal/10 px-3 py-1 text-xs font-medium text-teal">
+          {modeLabels[activity.data.mode]}
+        </span>
+      </a>
+    ))
+  }
+</div>

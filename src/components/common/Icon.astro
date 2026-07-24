@@ -1,0 +1,77 @@
+---
+import { Image } from 'astro:assets';
+
+import glBoltGold from '../../assets/icons/gl_bolt_gold.png';
+import glCheckGreen from '../../assets/icons/gl_check_green.png';
+import glCheckWhite from '../../assets/icons/gl_check_white.png';
+import icAnchor from '../../assets/icons/ic_anchor.png';
+import icBoat from '../../assets/icons/ic_boat.png';
+import icCanoeing from '../../assets/icons/ic_canoeing.png';
+import icCar from '../../assets/icons/ic_car.png';
+import icCharging from '../../assets/icons/ic_charging.png';
+import icCheck from '../../assets/icons/ic_check.png';
+import icCo2 from '../../assets/icons/ic_co2.png';
+import icCycling from '../../assets/icons/ic_cycling.png';
+import icEco from '../../assets/icons/ic_eco.png';
+import icEconomy from '../../assets/icons/ic_economy.png';
+import icElectrifiedJourney from '../../assets/icons/ic_electrified_journey.png';
+import icFarm from '../../assets/icons/ic_farm.png';
+import icFishing from '../../assets/icons/ic_fishing.png';
+import icGolf from '../../assets/icons/ic_golf.png';
+import icGreenblue from '../../assets/icons/ic_greenblue.png';
+import icGreenway from '../../assets/icons/ic_greenway.png';
+import icJobs from '../../assets/icons/ic_jobs.png';
+import icLocation from '../../assets/icons/ic_location.png';
+import icPlane from '../../assets/icons/ic_plane.png';
+import icPod from '../../assets/icons/ic_pod.png';
+import icProduce from '../../assets/icons/ic_produce.png';
+import icRoadmap from '../../assets/icons/ic_roadmap.png';
+import icSolar from '../../assets/icons/ic_solar.png';
+import icSun from '../../assets/icons/ic_sun.png';
+import icZeroEmission from '../../assets/icons/ic_zero_emission.png';
+
+const registry = {
+  gl_bolt_gold: glBoltGold,
+  gl_check_green: glCheckGreen,
+  gl_check_white: glCheckWhite,
+  ic_anchor: icAnchor,
+  ic_boat: icBoat,
+  ic_canoeing: icCanoeing,
+  ic_car: icCar,
+  ic_charging: icCharging,
+  ic_check: icCheck,
+  ic_co2: icCo2,
+  ic_cycling: icCycling,
+  ic_eco: icEco,
+  ic_economy: icEconomy,
+  ic_electrified_journey: icElectrifiedJourney,
+  ic_farm: icFarm,
+  ic_fishing: icFishing,
+  ic_golf: icGolf,
+  ic_greenblue: icGreenblue,
+  ic_greenway: icGreenway,
+  ic_jobs: icJobs,
+  ic_location: icLocation,
+  ic_plane: icPlane,
+  ic_pod: icPod,
+  ic_produce: icProduce,
+  ic_roadmap: icRoadmap,
+  ic_solar: icSolar,
+  ic_sun: icSun,
+  ic_zero_emission: icZeroEmission,
+} as const;
+
+export type IconName = keyof typeof registry;
+
+interface Props {
+  name: IconName;
+  alt?: string;
+  size?: number;
+  class?: string;
+}
+
+const { name, alt = '', size = 32, class: className = '' } = Astro.props;
+const src = registry[name];
+---
+
+<Image src={src} alt={alt} width={size} height={size} class={className} />

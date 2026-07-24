@@ -1,0 +1,68 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../../assets/logos/logo_on_navy.png';
+import { FOOTER_LINKS, SITE_TAGLINE, SITE_TITLE } from '../../consts';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-navy-dark text-white">
+  <div class="mx-auto grid max-w-6xl gap-10 px-6 py-14 md:grid-cols-[1.5fr_1fr_1fr_1fr]">
+    <div>
+      <a href="/" class="flex items-center gap-3">
+        <Image src={logo} alt={SITE_TITLE} width={40} height={40} />
+        <span class="font-serif text-lg font-semibold">{SITE_TITLE}</span>
+      </a>
+      <p class="mt-3 max-w-xs text-sm text-white/70">{SITE_TAGLINE}</p>
+    </div>
+
+    <div>
+      <h3 class="text-sm font-semibold uppercase tracking-wide text-gold">Explore</h3>
+      <ul class="mt-4 space-y-2">
+        {
+          FOOTER_LINKS.explore.map((link) => (
+            <li>
+              <a href={link.href} class="text-sm text-white/70 hover:text-white">
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="text-sm font-semibold uppercase tracking-wide text-gold">Company</h3>
+      <ul class="mt-4 space-y-2">
+        {
+          FOOTER_LINKS.company.map((link) => (
+            <li>
+              <a href={link.href} class="text-sm text-white/70 hover:text-white">
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="text-sm font-semibold uppercase tracking-wide text-gold">Legal</h3>
+      <ul class="mt-4 space-y-2">
+        {
+          FOOTER_LINKS.legal.map((link) => (
+            <li>
+              <a href={link.href} class="text-sm text-white/70 hover:text-white">
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-white/10 px-6 py-6 text-center text-xs text-white/50">
+    &copy; {year} Aquastays Limited. All rights reserved.
+  </div>
+</footer>

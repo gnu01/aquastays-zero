@@ -1,0 +1,73 @@
+---
+import Hero from '../components/sections/Hero.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Contact" description="Get in touch with the AquaStays team.">
+  <Hero eyebrow="Contact" title="Get in touch" compact />
+
+  <section class="mx-auto max-w-xl px-6 py-16">
+    <div class="rounded-2xl bg-white p-8 shadow-sm ring-1 ring-black/5 sm:p-10">
+      <form name="contact" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" action="/thank-you" class="space-y-4">
+        <input type="hidden" name="form-name" value="contact" />
+        <p class="hidden">
+          <label>
+            Don't fill this out if you're human: <input name="bot-field" />
+          </label>
+        </p>
+
+        <div>
+          <label for="name" class="block text-sm font-medium text-ink">Name</label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            required
+            autocomplete="name"
+            class="mt-1 w-full rounded-lg border border-black/10 px-4 py-2.5 text-sm focus:border-teal focus:outline-none focus:ring-1 focus:ring-teal"
+          />
+        </div>
+
+        <div>
+          <label for="email" class="block text-sm font-medium text-ink">Email</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            required
+            autocomplete="email"
+            class="mt-1 w-full rounded-lg border border-black/10 px-4 py-2.5 text-sm focus:border-teal focus:outline-none focus:ring-1 focus:ring-teal"
+          />
+        </div>
+
+        <div>
+          <label for="organisation" class="block text-sm font-medium text-ink">Organisation (optional)</label>
+          <input
+            type="text"
+            id="organisation"
+            name="organisation"
+            class="mt-1 w-full rounded-lg border border-black/10 px-4 py-2.5 text-sm focus:border-teal focus:outline-none focus:ring-1 focus:ring-teal"
+          />
+        </div>
+
+        <div>
+          <label for="message" class="block text-sm font-medium text-ink">Message</label>
+          <textarea
+            id="message"
+            name="message"
+            rows="5"
+            required
+            class="mt-1 w-full rounded-lg border border-black/10 px-4 py-2.5 text-sm focus:border-teal focus:outline-none focus:ring-1 focus:ring-teal"
+          ></textarea>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full rounded-full bg-gold px-6 py-3 font-semibold text-navy-dark transition-colors hover:bg-gold/90 sm:w-auto"
+        >
+          Send Message
+        </button>
+      </form>
+    </div>
+  </section>
+</BaseLayout>

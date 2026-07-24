@@ -1,0 +1,72 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../../assets/logos/logo_on_light.png';
+import { NAV_LINKS, SITE_TITLE } from '../../consts';
+import CTAButton from './CTAButton.astro';
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="sticky top-0 z-50 border-b border-black/5 bg-light-bg/95 backdrop-blur">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4">
+    <a href="/" class="flex shrink-0 items-center gap-2">
+      <Image src={logo} alt={SITE_TITLE} width={36} height={36} />
+      <span class="whitespace-nowrap font-serif text-base font-semibold text-navy">{SITE_TITLE}</span>
+    </a>
+
+    <nav class="hidden items-center gap-5 lg:flex xl:gap-7">
+      {
+        NAV_LINKS.map((link) => (
+          <a
+            href={link.href}
+            class:list={[
+              'whitespace-nowrap text-sm font-medium transition-colors hover:text-teal',
+              currentPath === link.href ? 'text-teal' : 'text-ink',
+            ]}
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="flex shrink-0 items-center gap-3">
+      <div class="hidden lg:block">
+        <CTAButton href="/waitlist" class="whitespace-nowrap text-sm">Join the Waitlist</CTAButton>
+      </div>
+      <button
+        id="menu-toggle"
+        class="flex items-center justify-center rounded-md p-2 text-navy lg:hidden"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <nav id="mobile-menu" class="hidden flex-col gap-1 border-t border-black/5 px-6 pb-4 lg:hidden">
+    {
+      NAV_LINKS.map((link) => (
+        <a href={link.href} class="rounded-md px-2 py-2 text-sm font-medium text-ink hover:bg-navy/5">
+          {link.label}
+        </a>
+      ))
+    }
+    <a href="/waitlist" class="mt-2 rounded-md bg-gold px-2 py-2 text-center text-sm font-semibold text-navy-dark">
+      Join the Waitlist
+    </a>
+  </nav>
+</header>
+
+<script>
+  const toggle = document.getElementById('menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+  toggle?.addEventListener('click', () => {
+    const isOpen = menu?.classList.toggle('flex');
+    menu?.classList.toggle('hidden');
+    toggle.setAttribute('aria-expanded', String(Boolean(isOpen)));
+  });
+</script>

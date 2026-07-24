@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content';
+import ActivityGrid from '../../components/sections/ActivityGrid.astro';
+import Hero from '../../components/sections/Hero.astro';
+import CTAButton from '../../components/common/CTAButton.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const activities = await getCollection('activities');
+---
+
+<BaseLayout
+  title="Activities"
+  description="Pick and choose from the AquaStays activity network — fishing, kayaking, cycling, hiking, golf, guided tours, or just stay put."
+>
+  <Hero
+    eyebrow="Activity Network"
+    title="Pick and choose your activities"
+    subtitle="Every stay is built as a pre-booked itinerary, not a walk-in — choose what you want before you arrive."
+    compact
+  />
+
+  <section class="mx-auto max-w-6xl px-6 py-20">
+    <ActivityGrid activities={activities} />
+
+    <div class="mt-14 flex flex-col items-center gap-4 rounded-2xl bg-white p-10 text-center shadow-sm ring-1 ring-black/5">
+      <h2 class="font-serif text-2xl font-semibold text-navy">Getting between activities</h2>
+      <p class="max-w-xl text-sm text-muted">
+        Transfers between pods are pre-booked too — chauffeured, self-drive, or as an activity in themselves.
+      </p>
+      <CTAButton href="/transfers" variant="secondary">See Transfer Options</CTAButton>
+    </div>
+  </section>
+</BaseLayout>

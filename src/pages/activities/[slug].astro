@@ -1,0 +1,69 @@
+---
+import { getCollection, render } from 'astro:content';
+import Hero from '../../components/sections/Hero.astro';
+import Icon from '../../components/common/Icon.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const activities = await getCollection('activities');
+  return activities.map((activity) => ({ params: { slug: activity.id }, props: { activity } }));
+}
+
+const { activity } = Astro.props;
+const { Content } = await render(activity);
+
+const modeLabels: Record<string, string> = {
+  selfGuided: 'Self-guided',
+  guided: 'Guided',
+  either: 'Self-guided or guided',
+};
+---
+
+<BaseLayout title={activity.data.name} description={activity.data.summary}>
+  <Hero eyebrow={modeLabels[activity.data.mode]} title={activity.data.name} subtitle={activity.data.summary} compact />
+
+  <section class="mx-auto max-w-3xl px-6 py-16">
+    <div class="flex h-14 w-14 items-center justify-center rounded-full bg-white shadow-sm ring-1 ring-black/5">
+      <Icon name={activity.data.icon as any} alt="" size={28} />
+    </div>
+
+    <div class="prose prose-p:text-muted mt-6 max-w-none">
+      <Content />
+    </div>
+
+    <dl class="mt-10 grid gap-6 sm:grid-cols-2">
+      {
+        activity.data.durationOptions.length > 0 && (
+          <div>
+            <dt class="text-xs font-semibold uppercase tracking-wide text-muted">Duration options</dt>
+            <dd class="mt-2 text-sm text-ink">{activity.data.durationOptions.join(', ')}</dd>
+          </div>
+        )
+      }
+      {
+        activity.data.seasonality && (
+          <div>
+            <dt class="text-xs font-semibold uppercase tracking-wide text-muted">Seasonality</dt>
+            <dd class="mt-2 text-sm text-ink">{activity.data.seasonality}</dd>
+          </div>
+        )
+      }
+      {
+        activity.data.equipmentProvided.length > 0 && (
+          <div>
+            <dt class="text-xs font-semibold uppercase tracking-wide text-muted">Provided</dt>
+            <dd class="mt-2 text-sm text-ink">{activity.data.equipmentProvided.join(', ')}</dd>
+          </div>
+        )
+      }
+      {
+        activity.data.zeroEmissionNotes && (
+          <div>
+            <dt class="text-xs font-semibold uppercase tracking-wide text-muted">Zero-emission notes</dt>
+            <dd class="mt-2 text-sm text-green">{activity.data.zeroEmissionNotes}</dd>
+          </div>
+        )
+      }
+    </dl>
+  </section>
+</BaseLayout>

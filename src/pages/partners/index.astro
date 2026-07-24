@@ -1,0 +1,73 @@
+---
+import Hero from '../../components/sections/Hero.astro';
+import PartnerBlock from '../../components/sections/PartnerBlock.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const asks = [
+  {
+    icon: 'ic_anchor' as const,
+    title: 'Mooring & foreshore access',
+    body: 'For a small pilot fleet of 3–5 pods on an agreed stretch of waterway.',
+    href: '/partners/waterways-ireland',
+  },
+  {
+    icon: 'ic_greenblue' as const,
+    title: 'Operator introductions',
+    body: 'To angling, cycling and greenway operators for bundled activity packages.',
+    href: '/partners/waterways-ireland',
+  },
+  {
+    icon: 'ic_economy' as const,
+    title: 'Co-marketing support',
+    body: "Under Ireland's sustainable and eco tourism positioning.",
+    href: '/partners/tourism-ireland',
+  },
+  {
+    icon: 'ic_charging' as const,
+    title: 'Charging & hire partnerships',
+    body: 'Support engaging EV charging, car-hire and boat-hire partners for end-to-end electric journeys.',
+    href: '/partners/waterways-ireland',
+  },
+];
+---
+
+<BaseLayout
+  title="Partners & Investors"
+  description="What AquaStays is asking of waterway authorities, tourism bodies, and early partners."
+>
+  <Hero
+    eyebrow="Partnership"
+    title="Let's build Ireland's zero-emission waterway network together"
+    subtitle="A proposal for Waterways Ireland, Tourism Ireland, and early operators."
+    compact
+  />
+
+  <section class="mx-auto max-w-5xl px-6 py-20">
+    <div class="grid gap-6 sm:grid-cols-2">
+      {
+        asks.map((ask) => (
+          <a href={ask.href} class="block transition-opacity hover:opacity-90">
+            <PartnerBlock icon={ask.icon} title={ask.title}>
+              {ask.body}
+            </PartnerBlock>
+          </a>
+        ))
+      }
+    </div>
+
+    <div class="mt-10 grid gap-6 sm:grid-cols-3">
+      <a href="/partners/waterways-ireland" class="rounded-2xl bg-navy p-6 text-white hover:bg-navy-dark">
+        <h3 class="font-serif text-lg font-semibold">Waterways Ireland</h3>
+        <p class="mt-2 text-sm text-white/70">The mooring and foreshore access ask.</p>
+      </a>
+      <a href="/partners/tourism-ireland" class="rounded-2xl bg-navy p-6 text-white hover:bg-navy-dark">
+        <h3 class="font-serif text-lg font-semibold">Tourism Ireland</h3>
+        <p class="mt-2 text-sm text-white/70">The co-marketing ask.</p>
+      </a>
+      <a href="/partners/investors" class="rounded-2xl bg-navy p-6 text-white hover:bg-navy-dark">
+        <h3 class="font-serif text-lg font-semibold">Investors</h3>
+        <p class="mt-2 text-sm text-white/70">The roadmap and pilot ask.</p>
+      </a>
+    </div>
+  </section>
+</BaseLayout>
