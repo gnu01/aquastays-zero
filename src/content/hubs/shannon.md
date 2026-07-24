@@ -11,6 +11,7 @@ activities:
   - fishing-bareboat
   - kayaking
   - cycling
+  - golf
   - stay-put
 connections:
   - hub: grand-canal
