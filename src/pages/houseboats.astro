@@ -1,0 +1,95 @@
+---
+import { Image } from 'astro:assets';
+import podExterior from '../assets/images/pod-exterior-dock.jpg';
+import podInterior from '../assets/images/pod-interior-view.jpg';
+import podKitchen from '../assets/images/pod-kitchen.jpg';
+import podRoofDeck from '../assets/images/pod-roof-deck-view.jpg';
+import Hero from '../components/sections/Hero.astro';
+import PartnerBlock from '../components/sections/PartnerBlock.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const features = [
+  {
+    icon: 'ic_solar' as const,
+    title: 'Solar powered',
+    body: "Runs on the pod's central solar farm, with dockside EV and electric-boat charging points and no diesel generators.",
+  },
+  {
+    icon: 'ic_produce' as const,
+    title: 'Local produce',
+    body: 'Farm-sourced ingredients from nearby growers, delivered dockside.',
+  },
+  {
+    icon: 'ic_charging' as const,
+    title: 'All-electric galley',
+    body: 'Compact all-electric galley, heating and hot water.',
+  },
+  {
+    icon: 'ic_eco' as const,
+    title: 'Water treatment',
+    body: "Grey and black water treated through the pod's shared system, protecting water quality along the route.",
+  },
+];
+
+const gallery = [
+  { src: podInterior, alt: 'Living area of an AquaStays houseboat opening onto a waterside deck' },
+  { src: podKitchen, alt: 'Compact all-electric galley inside an AquaStays houseboat' },
+  { src: podRoofDeck, alt: 'View across the marina from an AquaStays houseboat roof deck' },
+];
+---
+
+<BaseLayout
+  title="The Houseboat"
+  description="Inside the AquaStays houseboat: solar power and local produce, built in."
+>
+  <Hero
+    eyebrow="The Product"
+    title="Inside the AquaStays houseboat"
+    subtitle="One of several houseboats sharing a pod's solar farm and services. Solar power and local produce, built in."
+    compact
+  />
+
+  <section class="mx-auto max-w-5xl px-6 py-16">
+    <Image
+      src={podExterior}
+      alt="An AquaStays-style solar-powered houseboat moored at a dock, marina and calm water in the background"
+      class="w-full rounded-2xl object-cover"
+      widths={[640, 1024, 1600]}
+      sizes="(max-width: 768px) 100vw, 1024px"
+    />
+    <p class="mt-3 text-center text-xs text-muted">
+      Shown: our marine partner's build — the design the AquaStays houseboat is based on.
+    </p>
+
+    <div class="mt-8 grid gap-4 sm:grid-cols-3">
+      {
+        gallery.map((image) => (
+          <Image
+            src={image.src}
+            alt={image.alt}
+            class="h-48 w-full rounded-xl object-cover"
+            widths={[400, 640]}
+            sizes="(max-width: 640px) 100vw, 33vw"
+          />
+        ))
+      }
+    </div>
+
+    <div class="mt-14 space-y-6">
+      {
+        features.map((feature) => (
+          <PartnerBlock icon={feature.icon} title={feature.title}>
+            {feature.body}
+          </PartnerBlock>
+        ))
+      }
+    </div>
+
+    <div class="mt-14 rounded-2xl bg-white p-8 text-center shadow-sm ring-1 ring-black/5">
+      <p class="text-sm text-muted">
+        Houseboats aren't bookable yet — the pilot pod launches on the Shannon in Year 1. Join the waitlist to hear
+        first.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

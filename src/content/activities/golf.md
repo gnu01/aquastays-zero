@@ -8,7 +8,7 @@ durationOptions:
   - Full day
 equipmentProvided: []
 icon: ic_golf
-zeroEmissionNotes: Reached by electric transfer from your pod.
+zeroEmissionNotes: Reached by electric transfer from your houseboat.
 ---
 
-A number of courses sit within a short electric drive of AquaStays hubs. We can arrange tee times and transfers as part of your booking.
+A number of courses sit within a short electric drive of AquaStays pods. We can arrange tee times and transfers as part of your booking.

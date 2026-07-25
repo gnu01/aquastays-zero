@@ -1,36 +1,41 @@
 ---
+import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
+import vacationScene from '../assets/images/aquastays-vacation-scene.png';
+import podInterior from '../assets/images/pod-interior-view.jpg';
 import ActivityGrid from '../components/sections/ActivityGrid.astro';
 import CTAButton from '../components/common/CTAButton.astro';
 import Hero from '../components/sections/Hero.astro';
-import HubCard from '../components/sections/HubCard.astro';
+import PodCard from '../components/sections/PodCard.astro';
 import WaitlistForm from '../components/sections/WaitlistForm.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const activities = (await getCollection('activities')).slice(0, 6);
 const phaseOrder = { pilot: 0, expand: 1, national: 2 } as const;
-const hubs = (await getCollection('hubs')).sort((a, b) => phaseOrder[a.data.phase] - phaseOrder[b.data.phase]);
-const pilotHub = hubs.find((h) => h.data.phase === 'pilot');
+const pods = (await getCollection('pods')).sort((a, b) => phaseOrder[a.data.phase] - phaseOrder[b.data.phase]);
+const pilotPod = pods.find((p) => p.data.phase === 'pilot');
 
 const journeySteps = [
   { title: 'Land in Ireland', desc: 'Fly into Dublin or Shannon. Flights are the only leg not on our books.' },
   { title: 'Collect an electric car', desc: 'Airport-to-waterway transfer, arranged through partner EV hire operators.' },
-  { title: 'Check into a solar pod', desc: 'Floating accommodation with a near-zero operating footprint.' },
+  { title: 'Check into a solar-powered houseboat', desc: "Your berth within a pod, running on its shared solar farm." },
   { title: 'Choose your activity', desc: 'Fishing, kayaking, cycling, hiking, golf, guided tours — or just stay put.' },
-  { title: 'Move on, electrically', desc: 'Chauffeured, self-drive, or let the transfer be the activity itself.' },
+  { title: 'Move pod to pod, electrically', desc: 'Chauffeured, self-drive, or paddle/cycle the blueway or greenway that links them.' },
   { title: 'Fly home', desc: 'Zero tailpipe emissions across every mile on Irish soil and water.' },
 ];
 ---
 
 <BaseLayout>
   <Hero
-    eyebrow="Sustainable Waterway Holidays for Ireland"
+    eyebrow="Blueway & Greenway Holidays for Ireland"
     title="Zero-emission vacations, once you land in Ireland"
-    subtitle="Solar-powered floating pods and fully electric journeys across Ireland's inland waterways — flights excluded, everything else electric."
+    subtitle="Solar-powered pods linked pod-to-pod by blueways and greenways — fully electric journeys across Ireland's inland waterways, flights excluded."
     ctaHref="/waitlist"
     ctaLabel="Join the Waitlist"
     secondaryHref="/how-it-works"
     secondaryLabel="See How It Works"
+    image={vacationScene}
+    imageAlt="Solar-powered AquaStays pods along a canal, with guests kayaking and cycling the towpath"
   />
 
   <section class="mx-auto max-w-6xl px-6 py-20">
@@ -54,6 +59,31 @@ const journeySteps = [
     </div>
   </section>
 
+  <section class="mx-auto max-w-6xl px-6 pb-20">
+    <div class="grid items-center gap-10 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-black/5 md:grid-cols-2 md:p-10">
+      <Image
+        src={podInterior}
+        alt="Inside an AquaStays-style houseboat, living area opening onto a waterside deck with lake views"
+        class="h-72 w-full rounded-2xl object-cover md:h-96"
+        widths={[480, 768, 1024]}
+        sizes="(max-width: 768px) 100vw, 50vw"
+      />
+      <div>
+        <p class="text-sm font-semibold uppercase tracking-[0.2em] text-teal">The vacation style</p>
+        <h2 class="mt-3 font-serif text-3xl font-semibold text-navy md:text-4xl">
+          Wake up on the water, not in a car park
+        </h2>
+        <p class="mt-4 text-muted">
+          Step straight from your houseboat onto the towpath or the water. No engines running, no fumes — just the
+          blueway, the greenway, and whatever you've booked for the day.
+        </p>
+        <div class="mt-6">
+          <CTAButton href="/houseboats" variant="secondary">See Inside the Houseboat</CTAButton>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="bg-white py-20">
     <div class="mx-auto max-w-6xl px-6">
       <div class="flex flex-wrap items-end justify-between gap-4">
@@ -74,15 +104,16 @@ const journeySteps = [
   <section class="mx-auto max-w-6xl px-6 py-20">
     <div class="flex flex-wrap items-end justify-between gap-4">
       <div>
-        <h2 class="font-serif text-3xl font-semibold text-navy md:text-4xl">The waterway network</h2>
+        <h2 class="font-serif text-3xl font-semibold text-navy md:text-4xl">The pod network</h2>
         <p class="mt-3 max-w-xl text-muted">
-          {pilotHub?.data.name} is the pilot hub — a phased rollout follows across Ireland's inland waterways.
+          {pilotPod?.data.name} is the pilot pod — interlinked by blueway and greenway routes as the network
+          expands pod to pod across Ireland's inland waterways.
         </p>
       </div>
-      <CTAButton href="/waterways" variant="secondary">See the Network</CTAButton>
+      <CTAButton href="/pods" variant="secondary">See the Network</CTAButton>
     </div>
     <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {hubs.slice(0, 3).map((hub) => <HubCard hub={hub} />)}
+      {pods.slice(0, 3).map((pod) => <PodCard pod={pod} />)}
     </div>
   </section>
 

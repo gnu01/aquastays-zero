@@ -1,8 +1,10 @@
 import { defineCollection, reference, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
-const hubs = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/hubs' }),
+// A "pod" is a moored cluster of AquaStay houseboats sharing infrastructure
+// (central solar farm, charging, water treatment) at one location on a waterway.
+const pods = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/pods' }),
   schema: z.object({
     name: z.string(),
     waterway: z.enum(['shannon', 'grandCanal', 'royalCanal', 'barrow', 'erne']),
@@ -11,14 +13,16 @@ const hubs = defineCollection({
     region: z.string(),
     summary: z.string(),
     heroImage: z.string().optional(),
-    podCountTarget: z.number().int().positive(),
+    houseboatCountTarget: z.number().int().positive(),
+    sharedServices: z.array(z.object({ icon: z.string(), label: z.string() })).default([]),
     activities: z.array(reference('activities')).default([]),
     connections: z
       .array(
         z.object({
-          hub: reference('hubs'),
+          pod: reference('pods'),
           distanceKm: z.number().positive(),
           transferModes: z.array(reference('transferModes')),
+          routeType: z.enum(['blueway', 'greenway', 'both']).optional(),
         })
       )
       .default([]),
@@ -54,13 +58,13 @@ const transferModes = defineCollection({
   }),
 });
 
-const pods = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/pods' }),
+// An individual floating accommodation unit within a pod.
+const houseboats = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/houseboats' }),
   schema: z.object({
     name: z.string(),
-    hub: reference('hubs'),
+    pod: reference('pods'),
     capacity: z.number().int().positive(),
-    solarCapacityKw: z.number().positive().optional(),
     amenities: z.array(z.string()).default([]),
     bookingEnabled: z.boolean().default(false),
   }),
@@ -73,10 +77,10 @@ const roadmapPhases = defineCollection({
     label: z.string(),
     year: z.string(),
     waterways: z.array(z.string()).default([]),
-    podCountTarget: z.number().int().nonnegative().optional(),
+    houseboatCountTarget: z.number().int().nonnegative().optional(),
     status: z.enum(['upcoming', 'inProgress', 'complete']),
     order: z.number().int(),
   }),
 });
 
-export const collections = { hubs, activities, transferModes, pods, roadmapPhases };
+export const collections = { pods, activities, transferModes, houseboats, roadmapPhases };

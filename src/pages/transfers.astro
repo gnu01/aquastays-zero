@@ -14,7 +14,7 @@ const modes = await getCollection('transferModes');
   <Hero
     eyebrow="Getting Around"
     title="Moving between pods, pre-booked"
-    subtitle="Transfers between hubs are booked as part of your trip, not a get-up-and-go choice on the day."
+    subtitle="Transfers between pods are booked as part of your trip, not a get-up-and-go choice on the day."
     compact
   />
 
@@ -24,8 +24,9 @@ const modes = await getCollection('transferModes');
     </div>
 
     <p class="mt-10 text-center text-sm text-muted">
-      Every hub-to-hub connection lists which of these modes is available — see a hub's page on the
-      <a href="/waterways" class="font-medium text-teal underline">waterway network</a> for specifics.
+      Every pod-to-pod connection lists which of these modes is available, and whether it runs the blueway or the
+      greenway — see a pod's page on the
+      <a href="/pods" class="font-medium text-teal underline">pod network</a> for specifics.
     </p>
   </section>
 </BaseLayout>

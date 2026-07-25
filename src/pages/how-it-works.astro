@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import podRoofDeck from '../assets/images/pod-roof-deck-view.jpg';
 import Hero from '../components/sections/Hero.astro';
 import PartnerBlock from '../components/sections/PartnerBlock.astro';
 import CTAButton from '../components/common/CTAButton.astro';
@@ -13,12 +15,12 @@ const steps = [
   {
     icon: 'ic_car' as const,
     title: 'Collect an electric hire car',
-    body: 'Airport-to-waterway transfer arranged through partner EV hire operators, straight to your first hub.',
+    body: 'Airport-to-waterway transfer arranged through partner EV hire operators, straight to your first pod.',
   },
   {
     icon: 'ic_pod' as const,
-    title: 'Check into a solar-powered pod',
-    body: 'Floating accommodation moored on the water, running on solar power with a near-zero operating footprint.',
+    title: 'Check into a solar-powered houseboat',
+    body: "Floating accommodation moored within a pod, running on that pod's shared solar farm.",
   },
   {
     icon: 'ic_boat' as const,
@@ -27,8 +29,8 @@ const steps = [
   },
   {
     icon: 'ic_cycling' as const,
-    title: 'Cycle or walk between hubs',
-    body: 'Connecting greenways link many hubs directly — the transfer can be the activity itself.',
+    title: 'Cycle or paddle pod to pod',
+    body: 'Connecting greenways and blueways link many pods directly — the transfer can be the activity itself.',
   },
   {
     icon: 'ic_check' as const,
@@ -49,8 +51,26 @@ const steps = [
   <section class="mx-auto max-w-5xl px-6 py-20">
     <div class="space-y-6">
       {
-        steps.map((step, i) => (
+        steps.slice(0, 3).map((step, i) => (
           <PartnerBlock icon={step.icon} title={`${i + 1}. ${step.title}`}>
+            {step.body}
+          </PartnerBlock>
+        ))
+      }
+    </div>
+
+    <Image
+      src={podRoofDeck}
+      alt="View across a marina from an AquaStays-style pod roof deck"
+      class="my-10 h-64 w-full rounded-2xl object-cover md:h-80"
+      widths={[640, 1024, 1600]}
+      sizes="(max-width: 768px) 100vw, 1024px"
+    />
+
+    <div class="space-y-6">
+      {
+        steps.slice(3).map((step, i) => (
+          <PartnerBlock icon={step.icon} title={`${i + 4}. ${step.title}`}>
             {step.body}
           </PartnerBlock>
         ))

@@ -1,0 +1,109 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import ActivityGrid from '../../components/sections/ActivityGrid.astro';
+import Hero from '../../components/sections/Hero.astro';
+import Icon from '../../components/common/Icon.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const pods = await getCollection('pods');
+  return pods.map((pod) => ({ params: { slug: pod.id }, props: { pod } }));
+}
+
+const { pod } = Astro.props;
+const { Content } = await render(pod);
+
+const activities = await Promise.all(pod.data.activities.map((ref) => getEntry(ref)));
+const connections = await Promise.all(
+  pod.data.connections.map(async (conn) => ({
+    pod: await getEntry(conn.pod),
+    distanceKm: conn.distanceKm,
+    routeType: conn.routeType,
+    transferModes: await Promise.all(conn.transferModes.map((ref) => getEntry(ref))),
+  }))
+);
+
+const statusLabels: Record<string, string> = {
+  planned: 'Planned',
+  comingSoon: 'Coming Soon',
+  live: 'Live',
+};
+
+const routeTypeLabels: Record<string, string> = {
+  blueway: 'Blueway link',
+  greenway: 'Greenway link',
+  both: 'Blueway + greenway link',
+};
+---
+
+<BaseLayout title={pod.data.name} description={pod.data.summary}>
+  <Hero eyebrow={statusLabels[pod.data.status]} title={pod.data.name} subtitle={pod.data.region} compact />
+
+  <section class="mx-auto max-w-4xl px-6 py-16">
+    <div class="prose prose-p:text-muted max-w-none">
+      <Content />
+    </div>
+    <p class="mt-4 text-sm font-medium text-teal">
+      {pod.data.houseboatCountTarget} houseboats targeted for this pod.
+    </p>
+
+    {
+      pod.data.sharedServices.length > 0 && (
+        <div class="mt-8">
+          <h2 class="font-serif text-lg font-semibold text-navy">Shared services</h2>
+          <div class="mt-4 grid gap-4 sm:grid-cols-3">
+            {pod.data.sharedServices.map((service) => (
+              <div class="flex items-center gap-3 rounded-xl bg-light-bg p-4">
+                <Icon name={service.icon as any} alt="" size={24} />
+                <span class="text-sm font-medium text-ink">{service.label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )
+    }
+  </section>
+
+  {
+    activities.filter(Boolean).length > 0 && (
+      <section class="bg-white py-16">
+        <div class="mx-auto max-w-6xl px-6">
+          <h2 class="font-serif text-2xl font-semibold text-navy">Activities at this pod</h2>
+          <div class="mt-8">
+            <ActivityGrid activities={activities.filter((a): a is NonNullable<typeof a> => Boolean(a))} />
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    connections.length > 0 && (
+      <section class="mx-auto max-w-6xl px-6 py-16">
+        <h2 class="font-serif text-2xl font-semibold text-navy">Connected pods</h2>
+        <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {connections.map(
+            (conn) =>
+              conn.pod && (
+                <a
+                  href={`/pods/${conn.pod.id}`}
+                  class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-black/5 hover:shadow-md"
+                >
+                  <h3 class="font-serif text-lg font-semibold text-navy">{conn.pod.data.name}</h3>
+                  <p class="mt-1 text-sm text-muted">{conn.distanceKm} km away</p>
+                  {conn.routeType && (
+                    <p class="mt-1 text-xs font-medium text-green">{routeTypeLabels[conn.routeType]}</p>
+                  )}
+                  <ul class="mt-3 space-y-1 text-xs text-teal">
+                    {conn.transferModes.filter(Boolean).map((mode) => (
+                      <li>{mode!.data.label}</li>
+                    ))}
+                  </ul>
+                </a>
+              )
+          )}
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>

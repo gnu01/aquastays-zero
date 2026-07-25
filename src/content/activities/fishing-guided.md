@@ -6,7 +6,7 @@ summary: A local guide takes you to the best coarse and game angling stretches a
 durationOptions:
   - Half day
   - Full day
-seasonality: Coarse fishing year-round; game angling seasonal, check with your hub
+seasonality: Coarse fishing year-round; game angling seasonal, check with your pod
 equipmentProvided:
   - Rods and tackle
   - Bait

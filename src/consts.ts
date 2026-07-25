@@ -2,15 +2,15 @@
 export const FORMSPREE_ENDPOINT = 'https://formspree.io/f/YOUR_FORM_ID';
 
 export const SITE_TITLE = 'AquaStays Zero';
-export const SITE_TAGLINE = 'Zero-emission waterway holidays for Ireland';
+export const SITE_TAGLINE = "Zero-emission holidays across Ireland's blueways and greenways";
 export const SITE_DESCRIPTION =
-  "Solar-powered floating pods and fully electric journeys across Ireland's inland waterways — zero tailpipe emissions from the moment you land.";
+  "Solar-powered pods linked by blueways and greenways across Ireland's inland waterways — fully electric journeys, zero tailpipe emissions from the moment you land.";
 
 export const NAV_LINKS = [
   { href: '/how-it-works', label: 'How It Works' },
-  { href: '/waterways', label: 'Waterways' },
+  { href: '/pods', label: 'The Network' },
   { href: '/activities', label: 'Activities' },
-  { href: '/pods', label: 'The Pod' },
+  { href: '/houseboats', label: 'The Houseboat' },
   { href: '/sustainability', label: 'Sustainability' },
   { href: '/about', label: 'About' },
 ];
@@ -18,7 +18,7 @@ export const NAV_LINKS = [
 export const FOOTER_LINKS = {
   explore: [
     { href: '/how-it-works', label: 'How It Works' },
-    { href: '/waterways', label: 'Waterways' },
+    { href: '/pods', label: 'The Network' },
     { href: '/activities', label: 'Activities' },
     { href: '/transfers', label: 'Transfers' },
     { href: '/roadmap', label: 'Roadmap' },

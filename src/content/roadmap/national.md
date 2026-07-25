@@ -12,4 +12,4 @@ status: upcoming
 order: 3
 ---
 
-Multi-hub electric journeys spanning the Shannon, the canal network, and the Erne system.
+Multi-pod electric journeys spanning the Shannon, the canal network, and the Erne system.
