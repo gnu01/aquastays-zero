@@ -1,3 +1,6 @@
+// Replace with your real Formspree form endpoint: https://formspree.io/f/<your-form-id>
+export const FORMSPREE_ENDPOINT = 'https://formspree.io/f/YOUR_FORM_ID';
+
 export const SITE_TITLE = 'AquaStays Zero';
 export const SITE_TAGLINE = 'Zero-emission waterway holidays for Ireland';
 export const SITE_DESCRIPTION =

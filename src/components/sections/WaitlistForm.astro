@@ -1,4 +1,6 @@
 ---
+import { FORMSPREE_ENDPOINT } from '../../consts';
+
 interface Props {
   compact?: boolean;
 }
@@ -18,18 +20,12 @@ const { compact = false } = Astro.props;
     )
   }
 
-  <form
-    name="waitlist"
-    method="POST"
-    data-netlify="true"
-    data-netlify-honeypot="bot-field"
-    action="/thank-you"
-    class="mt-6 space-y-4"
-  >
-    <input type="hidden" name="form-name" value="waitlist" />
+  <form action={FORMSPREE_ENDPOINT} method="POST" class="mt-6 space-y-4">
+    <input type="hidden" name="_subject" value="New AquaStays waitlist signup" />
+    <input type="hidden" name="_next" value="/thank-you" />
     <p class="hidden">
       <label>
-        Don't fill this out if you're human: <input name="bot-field" />
+        Don't fill this out if you're human: <input name="_gotcha" tabindex="-1" autocomplete="off" />
       </label>
     </p>
 

@@ -1,5 +1,6 @@
 ---
 import Hero from '../components/sections/Hero.astro';
+import { FORMSPREE_ENDPOINT } from '../consts';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
@@ -8,11 +9,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
   <section class="mx-auto max-w-xl px-6 py-16">
     <div class="rounded-2xl bg-white p-8 shadow-sm ring-1 ring-black/5 sm:p-10">
-      <form name="contact" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" action="/thank-you" class="space-y-4">
-        <input type="hidden" name="form-name" value="contact" />
+      <form action={FORMSPREE_ENDPOINT} method="POST" class="space-y-4">
+        <input type="hidden" name="_subject" value="New AquaStays contact form message" />
+        <input type="hidden" name="_next" value="/thank-you" />
         <p class="hidden">
           <label>
-            Don't fill this out if you're human: <input name="bot-field" />
+            Don't fill this out if you're human: <input name="_gotcha" tabindex="-1" autocomplete="off" />
           </label>
         </p>
 
