@@ -16,6 +16,23 @@ highlights:
   - "National greenway on the doorstep"
   - "Heritage walking tours"
   - "Easy train-and-transfer access"
+providers:
+  - activity: cycling
+    name: "Royal Canal Greenway Hire"
+    kind: hire
+    blurb: "Bike and e-bike hire directly on the greenway."
+  - activity: hiking
+    name: "Maynooth Trail Guides"
+    kind: guide
+    blurb: "Canal, castle-grounds and woodland walks."
+  - activity: walking-tours
+    name: "Royal Canal Heritage Tours"
+    kind: tour
+    blurb: "Lock-keeper stories and harbour history on foot."
+  - activity: stay-put
+    name: "Maynooth Pod Pantry"
+    kind: producer
+    blurb: "Local growers' boxes and fresh bread to the pod."
 sharedServices:
   - icon: ic_solar
     label: "Central solar farm"

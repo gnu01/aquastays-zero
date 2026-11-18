@@ -16,6 +16,27 @@ highlights:
   - "Canal-meets-river junction"
   - "Bog and heritage walking tours"
   - "Towpath cycling east"
+providers:
+  - activity: cycling
+    name: "Grand Canal Towpath Cycles"
+    kind: hire
+    blurb: "Bikes and panniers; bags travel ahead by electric van."
+  - activity: hiking
+    name: "Bog of Allen Walking Co."
+    kind: guide
+    blurb: "Guided boardwalk and esker trails with a naturalist."
+  - activity: kayaking
+    name: "Harbour Junction Kayaks"
+    kind: hire
+    blurb: "Short loops and canal-to-river paddles from the pod."
+  - activity: walking-tours
+    name: "Shannon Harbour Heritage Tours"
+    kind: tour
+    blurb: "Canal-era history on foot with a local guide."
+  - activity: stay-put
+    name: "Offaly Pod Pantry"
+    kind: producer
+    blurb: "Market-garden boxes and baked goods dockside."
 sharedServices:
   - icon: ic_solar
     label: "Central solar farm"

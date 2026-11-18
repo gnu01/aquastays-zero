@@ -16,6 +16,27 @@ highlights:
   - "Valley towpath hiking"
   - "Guided river fishing"
   - "Village walking tours"
+providers:
+  - activity: fishing-guided
+    name: "Barrow Valley Salmon & Trout Guides"
+    kind: guide
+    blurb: "Guided fishing on the scenic lower river."
+  - activity: kayaking
+    name: "Graiguenamanagh Canoe Club"
+    kind: club
+    blurb: "Club-led paddles through the wooded valley."
+  - activity: hiking
+    name: "Blackstairs Foothill Guides"
+    kind: guide
+    blurb: "Valley and foothill hikes from the pod."
+  - activity: walking-tours
+    name: "Abbey Town Walking Tours"
+    kind: tour
+    blurb: "Medieval and river-trade heritage walks."
+  - activity: stay-put
+    name: "Lower Barrow Pod Pantry"
+    kind: producer
+    blurb: "Orchard, dairy and bakery boxes from the valley."
 sharedServices:
   - icon: ic_solar
     label: "Central solar farm"

@@ -23,6 +23,17 @@ const pods = defineCollection({
     }),
     highlights: z.array(z.string()).default([]),
     houseboatCountTarget: z.number().int().positive(),
+    // Example (illustrative) activity providers at this pod. Not partners.
+    providers: z
+      .array(
+        z.object({
+          activity: reference('activities'),
+          name: z.string(),
+          kind: z.enum(['guide', 'hire', 'club', 'course', 'tour', 'operator', 'producer']),
+          blurb: z.string(),
+        })
+      )
+      .default([]),
     sharedServices: z.array(z.object({ icon: z.string(), label: z.string() })).default([]),
     activities: z.array(reference('activities')).default([]),
     connections: z

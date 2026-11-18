@@ -16,6 +16,27 @@ highlights:
   - "Gateway to the Shannon-Erne blueway"
   - "Quiet river fishing"
   - "Market-town walking tours"
+providers:
+  - activity: fishing-guided
+    name: "Upper Shannon Game & Coarse"
+    kind: guide
+    blurb: "River and lake guiding with tackle and tuition included."
+  - activity: fishing-bareboat
+    name: "Drumshanbo Boat Hire"
+    kind: hire
+    blurb: "Electric boats and tackle for self-guided days."
+  - activity: kayaking
+    name: "Shannon-Erne Paddle Trails"
+    kind: operator
+    blurb: "Guided and self-guided paddles on the Shannon-Erne blueway."
+  - activity: walking-tours
+    name: "Leitrim Heritage Walks"
+    kind: tour
+    blurb: "Small-group town and landscape walks led by local historians."
+  - activity: stay-put
+    name: "Cavan Border Pod Pantry"
+    kind: producer
+    blurb: "Local cheese, bread and vegetables for your galley."
 sharedServices:
   - icon: ic_solar
     label: "Central solar farm"

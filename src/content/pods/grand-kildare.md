@@ -16,6 +16,27 @@ highlights:
   - "Junction to the Barrow blueway"
   - "Flat towpath cycling"
   - "Golf near the canal"
+providers:
+  - activity: cycling
+    name: "Sallins Towpath Bikes"
+    kind: hire
+    blurb: "Flat towpath cycling with e-bike options."
+  - activity: hiking
+    name: "Kildare Canal Rambles"
+    kind: guide
+    blurb: "Easy guided walks along the canal and nearby bogland."
+  - activity: walking-tours
+    name: "Kildare Stud & Stories Walks"
+    kind: tour
+    blurb: "Equine heritage and village walking tours."
+  - activity: golf
+    name: "Naas Road Golf Club"
+    kind: course
+    blurb: "Inland course reached by chauffeured EV."
+  - activity: stay-put
+    name: "Kildare Pod Pantry"
+    kind: producer
+    blurb: "Local produce and craft food for a slow evening aboard."
 sharedServices:
   - icon: ic_solar
     label: "Central solar farm"

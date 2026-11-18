@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import Hero from '../../components/sections/Hero.astro';
 import Icon from '../../components/common/Icon.astro';
+import { loadNetwork } from '../../lib/loadNetwork';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 export async function getStaticPaths() {
@@ -11,6 +12,14 @@ export async function getStaticPaths() {
 
 const { activity } = Astro.props;
 const { Content } = await render(activity);
+
+const network = await loadNetwork();
+const providers = network.nodes.flatMap((n) =>
+  n.providers.filter((p) => p.activity === activity.id).map((p) => ({ ...p, pod: n }))
+);
+const kindLabels: Record<string, string> = {
+  guide: 'Guide', hire: 'Hire', club: 'Club', course: 'Course', tour: 'Tours', operator: 'Operator', producer: 'Local producer',
+};
 
 const modeLabels: Record<string, string> = {
   selfGuided: 'Self-guided',
@@ -66,4 +75,24 @@ const modeLabels: Record<string, string> = {
       }
     </dl>
   </section>
+
+  {
+    providers.length > 0 && (
+      <section class="bg-white py-16">
+        <div class="mx-auto max-w-5xl px-6">
+          <h2 class="font-serif text-2xl font-semibold text-navy">Example providers across the network</h2>
+          <p class="mt-2 text-sm text-muted">Illustrative operators, not partners.</p>
+          <div class="mt-8 grid gap-4 sm:grid-cols-2">
+            {providers.map((p) => (
+              <a href={`/pods/${p.pod.id}`} class="rounded-2xl bg-light-bg p-5 ring-1 ring-black/5 hover:shadow-md">
+                <p class="text-xs font-semibold uppercase tracking-wide text-teal">{kindLabels[p.kind]} · {p.pod.name}</p>
+                <h3 class="mt-1 font-serif text-lg font-semibold text-navy">{p.name}</h3>
+                <p class="mt-2 text-sm text-muted">{p.blurb}</p>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
 </BaseLayout>

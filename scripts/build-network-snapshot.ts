@@ -34,6 +34,7 @@ const pods = readCollection('pods').map((p) => ({
     ...p.data,
     highlights: p.data.highlights ?? [],
     activities: refs(p.data.activities),
+    providers: (p.data.providers ?? []).map((pr: any) => ({ ...pr, activity: { id: pr.activity } })),
     connections: (p.data.connections ?? []).map((c: any) => ({
       ...c,
       pod: { id: c.pod },

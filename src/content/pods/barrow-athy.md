@@ -16,6 +16,23 @@ highlights:
   - "Barrow towpath walks"
   - "Self-guided paddling"
   - "Junction to the Grand Canal"
+providers:
+  - activity: fishing-bareboat
+    name: "Barrow Line Boat & Tackle"
+    kind: hire
+    blurb: "Electric boats and tackle for self-guided river days."
+  - activity: kayaking
+    name: "Athy Paddle Hire"
+    kind: hire
+    blurb: "Single and tandem kayaks for the upper Barrow."
+  - activity: hiking
+    name: "Barrow Towpath Walks"
+    kind: guide
+    blurb: "Guided towpath hikes with a local historian."
+  - activity: stay-put
+    name: "Athy Pod Pantry"
+    kind: producer
+    blurb: "Local produce and river-town bakery boxes."
 sharedServices:
   - icon: ic_solar
     label: "Central solar farm"

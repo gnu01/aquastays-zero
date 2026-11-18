@@ -16,6 +16,23 @@ highlights:
   - "Royal Canal terminus at the Shannon"
   - "Quiet canal fishing"
   - "Long-distance greenway finish"
+providers:
+  - activity: cycling
+    name: "Longford Greenway Cyclery"
+    kind: hire
+    blurb: "Long-distance bikes with a luggage-forwarding service."
+  - activity: fishing-guided
+    name: "Royal Canal Coarse Guides"
+    kind: guide
+    blurb: "Quiet canal fishing with tuition for beginners."
+  - activity: hiking
+    name: "Clondra Meadow Walks"
+    kind: guide
+    blurb: "Gentle riverside and meadow walks to the Shannon junction."
+  - activity: stay-put
+    name: "Longford Pod Pantry"
+    kind: producer
+    blurb: "Dairy, eggs and vegetables from nearby farms."
 sharedServices:
   - icon: ic_solar
     label: "Central solar farm"

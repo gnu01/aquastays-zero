@@ -6,6 +6,15 @@ export type RouteType = 'blueway' | 'greenway' | 'both';
 export type TransferId = 'chauffeured' | 'self-drive' | 'activity-backdrop';
 export type LabelSide = 'above' | 'below' | 'left' | 'right';
 
+export type ProviderKind = 'guide' | 'hire' | 'club' | 'course' | 'tour' | 'operator' | 'producer';
+
+export type Provider = {
+  activity: string; // activity id
+  name: string;
+  kind: ProviderKind;
+  blurb: string;
+};
+
 export type NetNode = {
   id: string;
   name: string;
@@ -19,6 +28,7 @@ export type NetNode = {
   houseboatCountTarget: number;
   highlights: string[];
   activities: string[]; // activity ids
+  providers: Provider[]; // example providers (illustrative)
   x: number;
   y: number;
   label: LabelSide;
@@ -66,6 +76,7 @@ type PodEntry = {
     summary: string;
     houseboatCountTarget: number;
     highlights: string[];
+    providers?: { activity: { id: string }; name: string; kind: ProviderKind; blurb: string }[];
     activities: { id: string }[];
     mapPosition: { x: number; y: number; label: LabelSide };
     connections: {
@@ -96,6 +107,7 @@ export function buildNetwork(pods: PodEntry[], activities: ActivityEntry[]): Net
     houseboatCountTarget: p.data.houseboatCountTarget,
     highlights: p.data.highlights,
     activities: p.data.activities.map((a) => a.id),
+    providers: (p.data.providers ?? []).map((pr) => ({ activity: pr.activity.id, name: pr.name, kind: pr.kind, blurb: pr.blurb })),
     x: p.data.mapPosition.x,
     y: p.data.mapPosition.y,
     label: p.data.mapPosition.label,

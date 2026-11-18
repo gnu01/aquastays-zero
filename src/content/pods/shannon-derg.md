@@ -16,6 +16,31 @@ highlights:
   - "Lakeshore cycling and hiking"
   - "Sheltered paddling bays"
   - "Golf within a short electric transfer"
+providers:
+  - activity: fishing-guided
+    name: "Derg Lakes Angling Guides"
+    kind: guide
+    blurb: "Trout and pike guiding on the open lake."
+  - activity: kayaking
+    name: "Killaloe Paddle School"
+    kind: operator
+    blurb: "Sheltered-bay lessons and guided lake crossings."
+  - activity: cycling
+    name: "Lough Derg Way Bikes"
+    kind: hire
+    blurb: "E-bikes with route cards for the lakeshore trail."
+  - activity: golf
+    name: "Derg Heights Golf Club"
+    kind: course
+    blurb: "Panoramic course with electric buggy hire."
+  - activity: hiking
+    name: "Slieve Bernagh Guided Hikes"
+    kind: guide
+    blurb: "Half-day ridge and lakeshore hikes."
+  - activity: stay-put
+    name: "Tipperary Shore Pod Pantry"
+    kind: producer
+    blurb: "Seasonal produce and bakery boxes delivered to the pod."
 sharedServices:
   - icon: ic_solar
     label: "Central solar farm"

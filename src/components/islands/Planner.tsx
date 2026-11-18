@@ -55,7 +55,35 @@ export default function Planner({ network, initial }: Props) {
   const result = useMemo(() => planJourney(network, input), [network, input]);
   const nodeName = (id: string) => network.nodes.find((n) => n.id === id)?.name ?? id;
 
-  const update = (patch: Partial<PlannerInput>) => setInput((prev) => ({ ...prev, ...patch }));
+  // Changing start, finish or total nights invalidates any custom stay lengths.
+  const update = (patch: Partial<PlannerInput>) =>
+    setInput((prev) => {
+      const resets = 'start' in patch || 'end' in patch || 'nights' in patch;
+      const next = { ...prev, ...patch };
+      if (resets) {
+        delete next.route;
+        delete next.stopNights;
+      }
+      return next;
+    });
+
+  // Custom nights at one pod: pins the current route and adjusts that stop only.
+  const changeStopNights = (index: number, delta: number) => {
+    if (isError(result)) return;
+    const current = result.stops.map((s) => s.nights);
+    const next = [...current];
+    next[index] += delta;
+    const total = next.reduce((a, b) => a + b, 0);
+    if (next[index] < 1 || total < MIN_NIGHTS || total > MAX_NIGHTS) return;
+    setInput((prev) => ({ ...prev, route: result.route, stopNights: next, nights: total }));
+  };
+  const resetStops = () =>
+    setInput((prev) => {
+      const next = { ...prev };
+      delete next.route;
+      delete next.stopNights;
+      return next;
+    });
   const toggleInterest = (id: string) =>
     update({
       interests: input.interests.includes(id) ? input.interests.filter((i) => i !== id) : [...input.interests, id],
@@ -204,6 +232,54 @@ export default function Planner({ network, initial }: Props) {
 
             <div class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-black/5">
               <NetworkMap network={network} route={result.route} />
+            </div>
+
+            <div class="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-black/5">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <h3 class="font-serif text-lg font-semibold text-navy">Nights at each pod</h3>
+                {input.route && (
+                  <button type="button" onClick={resetStops} class="text-xs font-medium text-teal underline">
+                    Reset to suggested
+                  </button>
+                )}
+              </div>
+              <p class="mt-1 text-xs text-muted">
+                Total {result.input.nights} nights ({MIN_NIGHTS} to {MAX_NIGHTS}). Add a night to one pod and the
+                total grows; take one from another to keep it the same.
+              </p>
+              <ul class="mt-3 divide-y divide-black/5">
+                {result.stops.map((s, i) => {
+                  const total = result.input.nights;
+                  return (
+                    <li key={s.podId} class="flex items-center justify-between gap-3 py-2 text-sm">
+                      <span class="font-medium text-ink">{nodeName(s.podId)}</span>
+                      <span class="flex items-center gap-2">
+                        <button
+                          type="button"
+                          aria-label={`Remove a night at ${nodeName(s.podId)}`}
+                          disabled={s.nights <= 1 || total <= MIN_NIGHTS}
+                          onClick={() => changeStopNights(i, -1)}
+                          class="h-8 w-8 rounded-full border border-black/10 text-lg leading-none text-ink hover:border-teal disabled:opacity-30"
+                        >
+                          −
+                        </button>
+                        <span class="w-16 text-center text-ink">
+                          {s.nights} {s.nights === 1 ? 'night' : 'nights'}
+                        </span>
+                        <button
+                          type="button"
+                          aria-label={`Add a night at ${nodeName(s.podId)}`}
+                          disabled={total >= MAX_NIGHTS}
+                          onClick={() => changeStopNights(i, 1)}
+                          class="h-8 w-8 rounded-full border border-black/10 text-lg leading-none text-ink hover:border-teal disabled:opacity-30"
+                        >
+                          +
+                        </button>
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
             </div>
 
             <div class="space-y-4">

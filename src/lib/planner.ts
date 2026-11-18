@@ -18,6 +18,10 @@ export type PlannerInput = {
   end?: string;
   /** Comfort legs: drive yourself instead of chauffeured */
   selfDrive?: boolean;
+  /** Custom itinerary: fixed pod sequence (consecutive pods must be linked) */
+  route?: string[];
+  /** Custom itinerary: nights at each pod in `route` (each >= 1, summing to `nights`) */
+  stopNights?: number[];
 };
 
 export type LegMethod = 'electric-boat' | 'cycle' | 'ev-chauffeured' | 'ev-self-drive';
@@ -38,7 +42,7 @@ export type Stop = {
   nights: number;
   arriveDay: number;
   departDay: number;
-  activities: { id: string; name: string }[];
+  activities: { id: string; name: string; provider?: { name: string; kind: string } }[];
 };
 
 export type DayPlan = { day: number; title: string; lines: string[] };
@@ -186,7 +190,7 @@ function pickActivities(
   node: NetNode,
   interests: string[],
   count: number
-): { id: string; name: string }[] {
+): Stop['activities'] {
   const acts = node.activities
     .map((id) => net.activities.find((a) => a.id === id))
     .filter((a): a is NonNullable<typeof a> => Boolean(a));
@@ -195,16 +199,39 @@ function pickActivities(
   const stay = acts.filter((a) => a.category === 'stayPut');
   const wantsRest = interests.includes('stayPut');
   const ordered = wantsRest ? [...stay, ...matching, ...rest] : [...matching, ...rest, ...stay];
-  const picked: { id: string; name: string }[] = [];
+  const picked: Stop['activities'] = [];
   const usedCats = new Set<string>();
   for (const a of ordered) {
     if (picked.length >= count) break;
     if (usedCats.has(a.category) && a.category !== 'stayPut') continue;
     usedCats.add(a.category);
-    picked.push({ id: a.id, name: a.name });
+    const prov = node.providers.find((p) => p.activity === a.id);
+    picked.push({ id: a.id, name: a.name, ...(prov ? { provider: { name: prov.name, kind: prov.kind } } : {}) });
   }
   return picked;
 }
+
+// A custom plan = the traveller fixed the pod sequence and the nights at each pod.
+function customPlan(net: Network, input: PlannerInput): { route: string[]; stopNights: number[] } | { error: string } | undefined {
+  const { route, stopNights } = input;
+  if (!route || !stopNights) return undefined;
+  if (route.length === 0 || route.length !== stopNights.length) return { error: 'Custom stops are inconsistent.' };
+  if (route[0] !== input.start) return { error: 'A custom route must begin at the start pod.' };
+  const ids = new Set(net.nodes.map((n) => n.id));
+  if (!route.every((id) => ids.has(id))) return { error: 'A custom route includes an unknown pod.' };
+  if (new Set(route).size !== route.length) return { error: 'A pod can only appear once in a custom route.' };
+  for (let i = 0; i < route.length - 1; i++) {
+    if (!net.edges.some((e) => (e.a === route[i] && e.b === route[i + 1]) || (e.b === route[i] && e.a === route[i + 1]))) {
+      return { error: 'Those pods are not directly linked.' };
+    }
+  }
+  const nights = stopNights.map((n) => Math.max(1, Math.round(n)));
+  const total = nights.reduce((a, b) => a + b, 0);
+  if (total < MIN_NIGHTS || total > MAX_NIGHTS) return { error: `Trips run ${MIN_NIGHTS}-${MAX_NIGHTS} nights in total.` };
+  return { route, stopNights: nights };
+}
+
+const endStop = (t: string) => (t.endsWith('.') ? t : `${t}.`);
 
 export function planJourney(net: Network, rawInput: PlannerInput): Itinerary | { error: string } {
   const input: PlannerInput = { ...rawInput, nights: clampNights(rawInput.nights) };
@@ -212,16 +239,25 @@ export function planJourney(net: Network, rawInput: PlannerInput): Itinerary | {
   if (!nodeById.has(input.start)) return { error: `Unknown start pod: ${input.start}` };
   if (input.end && !nodeById.has(input.end)) return { error: `Unknown finishing pod: ${input.end}` };
 
-  const maxLegs = Math.min(input.nights - 1, 5);
-  let candidates = enumeratePaths(net, input, maxLegs);
-  if (candidates.length === 0) {
-    return { error: 'No route found between those pods within that many nights. Try more nights or a different finish.' };
+  let best: string[];
+  let alloc: number[];
+  const custom = customPlan(net, input);
+  if (custom && 'error' in custom) return custom;
+  if (custom) {
+    best = custom.route;
+    alloc = custom.stopNights;
+    input.nights = alloc.reduce((a, b) => a + b, 0);
+  } else {
+    const maxLegs = Math.min(input.nights - 1, 5);
+    const candidates = enumeratePaths(net, input, maxLegs);
+    if (candidates.length === 0) {
+      return { error: 'No route found between those pods within that many nights. Try more nights or a different finish.' };
+    }
+    candidates.sort((a, b) => b.score - a.score || a.path.length - b.path.length || a.path.join().localeCompare(b.path.join()));
+    best = candidates[0].path;
+    const weights = best.map((id) => podInterestScore(net, nodeById.get(id)!, input.interests));
+    alloc = allocateNights(input.nights, best.length, weights);
   }
-  candidates.sort((a, b) => b.score - a.score || a.path.length - b.path.length || a.path.join().localeCompare(b.path.join()));
-  const best = candidates[0].path;
-
-  const weights = best.map((id) => podInterestScore(net, nodeById.get(id)!, input.interests));
-  const alloc = allocateNights(input.nights, best.length, weights);
 
   const stops: Stop[] = [];
   const legs: Leg[] = [];
@@ -273,7 +309,14 @@ export function planJourney(net: Network, rawInput: PlannerInput): Itinerary | {
     if (d <= input.nights) {
       const idx = Math.max(0, d - stopHere.arriveDay);
       const act = stopHere.activities[idx % Math.max(1, stopHere.activities.length)];
-      if (act) lines.push(`${here.name}: ${act.name}.`);
+      if (act) {
+        const withWho = act.provider
+          ? act.provider.kind === 'producer'
+            ? ` Produce box from ${endStop(act.provider.name)}`
+            : ` With ${endStop(act.provider.name)}`
+          : '';
+        lines.push(`${here.name}: ${act.name}.${withWho}`);
+      }
       lines.push(`Night at ${here.name}.`);
     } else {
       lines.push(`Check out of ${node.name}. Return home; flights are the only leg outside the zero-emission claim.`);
@@ -320,6 +363,10 @@ export function inputToQuery(input: PlannerInput): string {
   if (input.interests.length) p.set('interests', input.interests.join(','));
   if (input.end) p.set('end', input.end);
   if (input.selfDrive) p.set('selfDrive', '1');
+  if (input.route && input.stopNights) {
+    p.set('route', input.route.join(','));
+    p.set('stops', input.stopNights.join(','));
+  }
   return p.toString();
 }
 
@@ -330,9 +377,18 @@ export function inputFromQuery(search: string, net: Network, fallbackStart: stri
   const endRaw = p.get('end') ?? '';
   const style = (['active', 'mixed', 'comfort'] as const).find((s) => s === p.get('style')) ?? 'mixed';
   const validInterests = new Set(INTEREST_OPTIONS.map((i) => i.id));
+  const route = (p.get('route') ?? '').split(',').filter(Boolean);
+  const stopNights = (p.get('stops') ?? '').split(',').filter(Boolean).map(Number);
+  const customOk =
+    route.length > 0 &&
+    route.length === stopNights.length &&
+    route[0] === start &&
+    route.every((id) => ids.has(id)) &&
+    stopNights.every((n) => Number.isFinite(n) && n >= 1);
   return {
     start,
-    nights: clampNights(Number(p.get('nights') ?? 4)),
+    ...(customOk ? { route, stopNights: stopNights.map((n) => Math.round(n)) } : {}),
+    nights: customOk ? clampNights(stopNights.reduce((a, b) => a + b, 0)) : clampNights(Number(p.get('nights') ?? 4)),
     style,
     interests: (p.get('interests') ?? '').split(',').filter((i) => validInterests.has(i)),
     end: ids.has(endRaw) && endRaw !== start ? endRaw : undefined,

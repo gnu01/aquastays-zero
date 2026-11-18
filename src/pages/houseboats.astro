@@ -31,6 +31,7 @@ const gallery = [
   { slot: 'houseboat-interior' as const },
   { slot: 'houseboat-kitchen' as const },
   { slot: 'houseboat-deck' as const },
+  { slot: 'houseboat-bedroom' as const },
 ];
 ---
 
@@ -53,17 +54,17 @@ const gallery = [
       sizes="(max-width: 768px) 100vw, 1024px"
     />
     <p class="mt-3 text-center text-xs text-muted">
-      Shown: our marine partner's build — the design the AquaStays houseboat is based on.
+      The Aquastays houseboat at Inner Lakes Marina, Lough Ree, Athlone. Photographs: Aquastays.
     </p>
 
-    <div class="mt-8 grid gap-4 sm:grid-cols-3">
+    <div class="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
       {
         gallery.map((image) => (
           <SlotImage
             name={image.slot}
             class="h-48 w-full rounded-xl object-cover"
             widths={[400, 640]}
-            sizes="(max-width: 640px) 100vw, 33vw"
+            sizes="(max-width: 1024px) 50vw, 25vw"
           />
         ))
       }

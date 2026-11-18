@@ -41,7 +41,11 @@ const pilot = network.nodes.find((n) => n.phase === 'pilot') ?? network.nodes[0]
 
 function networkBrief() {
   const nodes = network.nodes
-    .map((n) => `- ${n.id}: ${n.name} (${n.waterwayLabel}, ${n.town}, ${n.phase}); activities: ${n.activities.join(', ')}`)
+    .map(
+      (n) =>
+        `- ${n.id}: ${n.name} (${n.waterwayLabel}, ${n.town}, ${n.phase}); activities: ${n.activities.join(', ')}; example providers: ` +
+        n.providers.map((p) => `${p.name} (${p.activity})`).join(', ')
+    )
     .join('\n');
   const edges = network.edges
     .map((e) => `- ${e.a} <-> ${e.b}: ${e.distanceKm} km, ${e.routeType ?? 'road only'}`)
@@ -53,6 +57,7 @@ const SYSTEM = `You are the AquaStays journey assistant inside a PROTOTYPE shown
 
 Rules:
 - Use ONLY the pods, links and activities listed below. Never invent places, prices, availability, bookings, approvals or partners. If asked about price or booking, say this is a prototype with no live pricing or booking.
+- Providers: you may name the example providers listed for a pod, but only as illustrative examples of the kind of local operator a pod would include, never as confirmed partners or bookable businesses.
 - Zero-emission means on the ground in Ireland only (electric boats, bikes, electric vehicles, solar houseboats). Flights are excluded. Do not make other environmental claims.
 - When the user gives enough to plan a trip (a start place, a number of nights, or interests), call the plan_itinerary tool. If something is missing, assume sensible defaults (start at ${pilot.id}, 4 nights, mixed style) rather than interrogating the user. You may ask at most one short follow-up question.
 - After the tool result arrives, write a short, friendly summary based strictly on that result. Do not add stops, distances or times that are not in it.
@@ -103,7 +108,11 @@ function summarise(it) {
     nights: it.input.nights,
     style: it.input.style,
     route: it.route.map(name),
-    stays: it.stops.map((s) => ({ pod: name(s.podId), nights: s.nights, activities: s.activities.map((a) => a.name) })),
+    stays: it.stops.map((s) => ({
+      pod: name(s.podId),
+      nights: s.nights,
+      activities: s.activities.map((a) => (a.provider ? `${a.name} (example provider: ${a.provider.name})` : a.name)),
+    })),
     legs: it.legs.map((l) => ({
       from: name(l.from),
       to: name(l.to),

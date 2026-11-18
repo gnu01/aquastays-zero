@@ -47,6 +47,33 @@ const input: PlannerInput = { start: 'grand-kildare', nights: 5, style: 'active'
 const back = inputFromQuery(inputToQuery(input), net, 'shannon-ree');
 check('URL round trip', JSON.stringify(back) === JSON.stringify(input), JSON.stringify(back));
 
+// Custom nights per pod
+{
+  const base = planJourney(net, { start: 'shannon-ree', nights: 4, style: 'mixed', interests: ['cycling'] });
+  if (isError(base)) throw new Error('base plan failed');
+  const stopNights = base.stops.map((s) => s.nights);
+  stopNights[0] += 1; // one extra night at the first pod
+  const custom = planJourney(net, { ...base.input, route: base.route, stopNights, nights: 4 });
+  check('custom: same route, extra night honoured', !isError(custom) && custom.route.join() === base.route.join() && custom.stops[0].nights === stopNights[0] && custom.input.nights === 5 && custom.days.length === 6, isError(custom) ? custom.error : '');
+  const q = inputToQuery(isError(custom) ? base.input : custom.input);
+  const back = inputFromQuery(q, net, 'shannon-ree');
+  check('custom: URL round trip keeps route and stops', back.route?.join() === base.route.join() && back.stopNights?.join() === stopNights.join() && back.nights === 5, q);
+  check('custom: total over 7 nights rejected', isError(planJourney(net, { ...base.input, route: base.route, stopNights: base.route.map(() => 3) })));
+  check('custom: unlinked pods rejected', isError(planJourney(net, { start: 'shannon-ree', nights: 4, style: 'mixed', interests: [], route: ['shannon-ree', 'barrow-lower'], stopNights: [2, 2] })));
+  check('custom: route must start at start pod', isError(planJourney(net, { start: 'shannon-ree', nights: 4, style: 'mixed', interests: [], route: ['grand-offaly', 'grand-kildare'], stopNights: [2, 2] })));
+  check('custom: tampered query ignored safely', inputFromQuery('start=shannon-ree&route=nope,x&stops=1,1', net, 'shannon-ree').route === undefined);
+}
+
+// Providers show up in the itinerary
+{
+  const r = planJourney(net, { start: 'shannon-ree', nights: 3, style: 'active', interests: ['kayaking'] });
+  const named = !isError(r) && r.stops.flatMap((s) => s.activities).some((a) => a.provider?.name);
+  const text = !isError(r) && r.days.flatMap((d) => d.lines).some((l) => /With .+\./.test(l));
+  check('providers: attached to activities and shown in day lines', named && text);
+  const withProvider = net.nodes.every((n) => n.providers.length > 0 && n.providers.every((p) => n.activities.includes(p.activity)));
+  check('providers: every pod has providers, each for an activity offered there', withProvider);
+}
+
 // Scripted chat fallback parsing
 import { parseRequest, mockReply } from '../src/lib/mockPlanner';
 const p1 = parseRequest('Five nights from Dublin, cycling and some golf, finishing at Longford', net);

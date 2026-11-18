@@ -16,6 +16,23 @@ highlights:
   - "Short electric transfer from Dublin Airport"
   - "City walking tours"
   - "Greenway west along the canal"
+providers:
+  - activity: cycling
+    name: "Docklands Greenway Cycles"
+    kind: hire
+    blurb: "City-edge bike hire onto the canal greenway west."
+  - activity: walking-tours
+    name: "Dublin Waterways Walks"
+    kind: tour
+    blurb: "Canal and docklands history tours on foot."
+  - activity: hiking
+    name: "Liffey to Canal Trail Guides"
+    kind: guide
+    blurb: "Guided urban-edge walks linking parks and towpaths."
+  - activity: stay-put
+    name: "Basin Pod Pantry"
+    kind: producer
+    blurb: "City-market boxes delivered to the moorings."
 sharedServices:
   - icon: ic_solar
     label: "Central solar farm"

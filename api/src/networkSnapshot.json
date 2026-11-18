@@ -24,6 +24,44 @@
         "golf",
         "stay-put"
       ],
+      "providers": [
+        {
+          "activity": "fishing-guided",
+          "name": "Lough Ree Angling Guides",
+          "kind": "guide",
+          "blurb": "Licensed local guides for pike, perch and bream across the lake."
+        },
+        {
+          "activity": "fishing-bareboat",
+          "name": "Hodson Bay Boat & Tackle",
+          "kind": "hire",
+          "blurb": "Electric day-boats with rods, nets and a local fishing map."
+        },
+        {
+          "activity": "kayaking",
+          "name": "Ree Island Paddle Co.",
+          "kind": "hire",
+          "blurb": "Sit-on-top kayaks and guided island circuits."
+        },
+        {
+          "activity": "cycling",
+          "name": "Athlone Greenway Cycles",
+          "kind": "hire",
+          "blurb": "Hybrid and e-bike hire with luggage-forwarding to the next pod."
+        },
+        {
+          "activity": "golf",
+          "name": "Lakeside Links Golf Club",
+          "kind": "course",
+          "blurb": "Parkland course a short electric transfer from the mooring."
+        },
+        {
+          "activity": "stay-put",
+          "name": "Midlands Pod Pantry",
+          "kind": "producer",
+          "blurb": "Farm-to-boat boxes from nearby growers, delivered dockside."
+        }
+      ],
       "x": 240,
       "y": 330,
       "label": "left"
@@ -52,6 +90,44 @@
         "hiking",
         "stay-put"
       ],
+      "providers": [
+        {
+          "activity": "fishing-guided",
+          "name": "Derg Lakes Angling Guides",
+          "kind": "guide",
+          "blurb": "Trout and pike guiding on the open lake."
+        },
+        {
+          "activity": "kayaking",
+          "name": "Killaloe Paddle School",
+          "kind": "operator",
+          "blurb": "Sheltered-bay lessons and guided lake crossings."
+        },
+        {
+          "activity": "cycling",
+          "name": "Lough Derg Way Bikes",
+          "kind": "hire",
+          "blurb": "E-bikes with route cards for the lakeshore trail."
+        },
+        {
+          "activity": "golf",
+          "name": "Derg Heights Golf Club",
+          "kind": "course",
+          "blurb": "Panoramic course with electric buggy hire."
+        },
+        {
+          "activity": "hiking",
+          "name": "Slieve Bernagh Guided Hikes",
+          "kind": "guide",
+          "blurb": "Half-day ridge and lakeshore hikes."
+        },
+        {
+          "activity": "stay-put",
+          "name": "Tipperary Shore Pod Pantry",
+          "kind": "producer",
+          "blurb": "Seasonal produce and bakery boxes delivered to the pod."
+        }
+      ],
       "x": 180,
       "y": 480,
       "label": "right"
@@ -79,6 +155,38 @@
         "walking-tours",
         "stay-put"
       ],
+      "providers": [
+        {
+          "activity": "fishing-guided",
+          "name": "Upper Shannon Game & Coarse",
+          "kind": "guide",
+          "blurb": "River and lake guiding with tackle and tuition included."
+        },
+        {
+          "activity": "fishing-bareboat",
+          "name": "Drumshanbo Boat Hire",
+          "kind": "hire",
+          "blurb": "Electric boats and tackle for self-guided days."
+        },
+        {
+          "activity": "kayaking",
+          "name": "Shannon-Erne Paddle Trails",
+          "kind": "operator",
+          "blurb": "Guided and self-guided paddles on the Shannon-Erne blueway."
+        },
+        {
+          "activity": "walking-tours",
+          "name": "Leitrim Heritage Walks",
+          "kind": "tour",
+          "blurb": "Small-group town and landscape walks led by local historians."
+        },
+        {
+          "activity": "stay-put",
+          "name": "Cavan Border Pod Pantry",
+          "kind": "producer",
+          "blurb": "Local cheese, bread and vegetables for your galley."
+        }
+      ],
       "x": 210,
       "y": 220,
       "label": "left"
@@ -104,6 +212,32 @@
         "walking-tours",
         "hiking",
         "stay-put"
+      ],
+      "providers": [
+        {
+          "activity": "cycling",
+          "name": "Docklands Greenway Cycles",
+          "kind": "hire",
+          "blurb": "City-edge bike hire onto the canal greenway west."
+        },
+        {
+          "activity": "walking-tours",
+          "name": "Dublin Waterways Walks",
+          "kind": "tour",
+          "blurb": "Canal and docklands history tours on foot."
+        },
+        {
+          "activity": "hiking",
+          "name": "Liffey to Canal Trail Guides",
+          "kind": "guide",
+          "blurb": "Guided urban-edge walks linking parks and towpaths."
+        },
+        {
+          "activity": "stay-put",
+          "name": "Basin Pod Pantry",
+          "kind": "producer",
+          "blurb": "City-market boxes delivered to the moorings."
+        }
       ],
       "x": 660,
       "y": 230,
@@ -132,6 +266,38 @@
         "golf",
         "stay-put"
       ],
+      "providers": [
+        {
+          "activity": "cycling",
+          "name": "Sallins Towpath Bikes",
+          "kind": "hire",
+          "blurb": "Flat towpath cycling with e-bike options."
+        },
+        {
+          "activity": "hiking",
+          "name": "Kildare Canal Rambles",
+          "kind": "guide",
+          "blurb": "Easy guided walks along the canal and nearby bogland."
+        },
+        {
+          "activity": "walking-tours",
+          "name": "Kildare Stud & Stories Walks",
+          "kind": "tour",
+          "blurb": "Equine heritage and village walking tours."
+        },
+        {
+          "activity": "golf",
+          "name": "Naas Road Golf Club",
+          "kind": "course",
+          "blurb": "Inland course reached by chauffeured EV."
+        },
+        {
+          "activity": "stay-put",
+          "name": "Kildare Pod Pantry",
+          "kind": "producer",
+          "blurb": "Local produce and craft food for a slow evening aboard."
+        }
+      ],
       "x": 530,
       "y": 330,
       "label": "above"
@@ -159,6 +325,38 @@
         "walking-tours",
         "stay-put"
       ],
+      "providers": [
+        {
+          "activity": "cycling",
+          "name": "Grand Canal Towpath Cycles",
+          "kind": "hire",
+          "blurb": "Bikes and panniers; bags travel ahead by electric van."
+        },
+        {
+          "activity": "hiking",
+          "name": "Bog of Allen Walking Co.",
+          "kind": "guide",
+          "blurb": "Guided boardwalk and esker trails with a naturalist."
+        },
+        {
+          "activity": "kayaking",
+          "name": "Harbour Junction Kayaks",
+          "kind": "hire",
+          "blurb": "Short loops and canal-to-river paddles from the pod."
+        },
+        {
+          "activity": "walking-tours",
+          "name": "Shannon Harbour Heritage Tours",
+          "kind": "tour",
+          "blurb": "Canal-era history on foot with a local guide."
+        },
+        {
+          "activity": "stay-put",
+          "name": "Offaly Pod Pantry",
+          "kind": "producer",
+          "blurb": "Market-garden boxes and baked goods dockside."
+        }
+      ],
       "x": 380,
       "y": 350,
       "label": "below"
@@ -184,6 +382,32 @@
         "fishing-guided",
         "hiking",
         "stay-put"
+      ],
+      "providers": [
+        {
+          "activity": "cycling",
+          "name": "Longford Greenway Cyclery",
+          "kind": "hire",
+          "blurb": "Long-distance bikes with a luggage-forwarding service."
+        },
+        {
+          "activity": "fishing-guided",
+          "name": "Royal Canal Coarse Guides",
+          "kind": "guide",
+          "blurb": "Quiet canal fishing with tuition for beginners."
+        },
+        {
+          "activity": "hiking",
+          "name": "Clondra Meadow Walks",
+          "kind": "guide",
+          "blurb": "Gentle riverside and meadow walks to the Shannon junction."
+        },
+        {
+          "activity": "stay-put",
+          "name": "Longford Pod Pantry",
+          "kind": "producer",
+          "blurb": "Dairy, eggs and vegetables from nearby farms."
+        }
       ],
       "x": 330,
       "y": 235,
@@ -211,6 +435,32 @@
         "walking-tours",
         "stay-put"
       ],
+      "providers": [
+        {
+          "activity": "cycling",
+          "name": "Royal Canal Greenway Hire",
+          "kind": "hire",
+          "blurb": "Bike and e-bike hire directly on the greenway."
+        },
+        {
+          "activity": "hiking",
+          "name": "Maynooth Trail Guides",
+          "kind": "guide",
+          "blurb": "Canal, castle-grounds and woodland walks."
+        },
+        {
+          "activity": "walking-tours",
+          "name": "Royal Canal Heritage Tours",
+          "kind": "tour",
+          "blurb": "Lock-keeper stories and harbour history on foot."
+        },
+        {
+          "activity": "stay-put",
+          "name": "Maynooth Pod Pantry",
+          "kind": "producer",
+          "blurb": "Local growers' boxes and fresh bread to the pod."
+        }
+      ],
       "x": 500,
       "y": 190,
       "label": "above"
@@ -236,6 +486,32 @@
         "kayaking",
         "hiking",
         "stay-put"
+      ],
+      "providers": [
+        {
+          "activity": "fishing-bareboat",
+          "name": "Barrow Line Boat & Tackle",
+          "kind": "hire",
+          "blurb": "Electric boats and tackle for self-guided river days."
+        },
+        {
+          "activity": "kayaking",
+          "name": "Athy Paddle Hire",
+          "kind": "hire",
+          "blurb": "Single and tandem kayaks for the upper Barrow."
+        },
+        {
+          "activity": "hiking",
+          "name": "Barrow Towpath Walks",
+          "kind": "guide",
+          "blurb": "Guided towpath hikes with a local historian."
+        },
+        {
+          "activity": "stay-put",
+          "name": "Athy Pod Pantry",
+          "kind": "producer",
+          "blurb": "Local produce and river-town bakery boxes."
+        }
       ],
       "x": 580,
       "y": 420,
@@ -264,6 +540,38 @@
         "walking-tours",
         "stay-put"
       ],
+      "providers": [
+        {
+          "activity": "fishing-guided",
+          "name": "Barrow Valley Salmon & Trout Guides",
+          "kind": "guide",
+          "blurb": "Guided fishing on the scenic lower river."
+        },
+        {
+          "activity": "kayaking",
+          "name": "Graiguenamanagh Canoe Club",
+          "kind": "club",
+          "blurb": "Club-led paddles through the wooded valley."
+        },
+        {
+          "activity": "hiking",
+          "name": "Blackstairs Foothill Guides",
+          "kind": "guide",
+          "blurb": "Valley and foothill hikes from the pod."
+        },
+        {
+          "activity": "walking-tours",
+          "name": "Abbey Town Walking Tours",
+          "kind": "tour",
+          "blurb": "Medieval and river-trade heritage walks."
+        },
+        {
+          "activity": "stay-put",
+          "name": "Lower Barrow Pod Pantry",
+          "kind": "producer",
+          "blurb": "Orchard, dairy and bakery boxes from the valley."
+        }
+      ],
       "x": 640,
       "y": 500,
       "label": "left"
@@ -291,6 +599,38 @@
         "hiking",
         "stay-put"
       ],
+      "providers": [
+        {
+          "activity": "fishing-guided",
+          "name": "Lower Lough Erne Game Guides",
+          "kind": "guide",
+          "blurb": "Guided trout and pike fishing on the open lower lake."
+        },
+        {
+          "activity": "kayaking",
+          "name": "Erne Open-Water Paddle School",
+          "kind": "operator",
+          "blurb": "Skills sessions and guided open-water paddles."
+        },
+        {
+          "activity": "golf",
+          "name": "Castle Isle Golf Club",
+          "kind": "course",
+          "blurb": "Lakeside course with a short electric transfer."
+        },
+        {
+          "activity": "hiking",
+          "name": "Boa Island Trail Guides",
+          "kind": "guide",
+          "blurb": "Island and lakeshore heritage hikes."
+        },
+        {
+          "activity": "stay-put",
+          "name": "Lower Erne Pod Pantry",
+          "kind": "producer",
+          "blurb": "Local produce and baked goods dockside."
+        }
+      ],
       "x": 230,
       "y": 50,
       "label": "right"
@@ -316,6 +656,32 @@
         "fishing-bareboat",
         "kayaking",
         "stay-put"
+      ],
+      "providers": [
+        {
+          "activity": "fishing-guided",
+          "name": "Upper Erne Pike & Bream Guides",
+          "kind": "guide",
+          "blurb": "Island-hopping guided angling on the upper lake."
+        },
+        {
+          "activity": "fishing-bareboat",
+          "name": "Erne Island Boat & Tackle",
+          "kind": "hire",
+          "blurb": "Electric boats, tackle and a lake chart."
+        },
+        {
+          "activity": "kayaking",
+          "name": "Fermanagh Lakeland Paddle Co.",
+          "kind": "operator",
+          "blurb": "Guided island paddles and self-guided hire."
+        },
+        {
+          "activity": "stay-put",
+          "name": "Lakeland Pod Pantry",
+          "kind": "producer",
+          "blurb": "Fermanagh farm produce and smoked fish boxes."
+        }
       ],
       "x": 300,
       "y": 130,

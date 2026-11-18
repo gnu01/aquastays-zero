@@ -37,6 +37,12 @@ const heroSlots: Record<string, SlotId> = {
 };
 const heroSlot = heroSlots[pod.data.waterway];
 
+const kindLabels: Record<string, string> = {
+  guide: 'Guide', hire: 'Hire', club: 'Club', course: 'Course', tour: 'Tours', operator: 'Operator', producer: 'Local producer',
+};
+const activityName = (id: string) => network.activities.find((a) => a.id === id)?.name ?? id;
+const thisNode = network.nodes.find((n) => n.id === pod.id)!;
+
 const statusLabels: Record<string, string> = {
   planned: 'Planned',
   comingSoon: 'Coming Soon',
@@ -113,6 +119,28 @@ const modeLabels: Record<string, string> = {
           <div class="mt-8">
             <ActivityGrid activities={activities} />
           </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    thisNode.providers.length > 0 && (
+      <section class="mx-auto max-w-6xl px-6 py-16">
+        <h2 class="font-serif text-2xl font-semibold text-navy">Example activity providers</h2>
+        <p class="mt-2 text-sm text-muted">
+          Illustrative operators showing the kind of local businesses a pod would bundle. Names are examples, not partners.
+        </p>
+        <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {thisNode.providers.map((p) => (
+            <div class="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-black/5">
+              <p class="text-xs font-semibold uppercase tracking-wide text-teal">
+                {activityName(p.activity)} · {kindLabels[p.kind]}
+              </p>
+              <h3 class="mt-1 font-serif text-lg font-semibold text-navy">{p.name}</h3>
+              <p class="mt-2 text-sm text-muted">{p.blurb}</p>
+            </div>
+          ))}
         </div>
       </section>
     )
