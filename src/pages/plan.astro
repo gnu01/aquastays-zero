@@ -1,0 +1,40 @@
+---
+import Hero from '../components/sections/Hero.astro';
+import Planner from '../components/islands/Planner';
+import OpenChatButton from '../components/islands/OpenChatButton';
+import { loadNetwork } from '../lib/loadNetwork';
+import type { PlannerInput } from '../lib/planner';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const network = await loadNetwork();
+const pilot = network.nodes.find((n) => n.phase === 'pilot') ?? network.nodes[0];
+const initial: PlannerInput = {
+  start: pilot.id,
+  nights: 4,
+  style: 'mixed',
+  interests: ['cycling', 'kayaking'],
+};
+---
+
+<BaseLayout
+  title="Plan a Journey"
+  description="Build a zero-emission, multi-pod itinerary across a sample AquaStays network of blueways and greenways, or ask the AI planner."
+>
+  <Hero
+    eyebrow="Journey Planner (prototype)"
+    title="Plan a zero-emission journey, pod to pod"
+    subtitle="Choose where to start, how long, and what you enjoy. The planner links pods over blueways and greenways. Or just tell the assistant what you have in mind."
+    compact
+    imageSlot="planner-header"
+  />
+
+  <section class="mx-auto max-w-6xl px-6 py-12">
+    <div class="mb-8 flex flex-wrap items-center gap-4 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-black/5">
+      <p class="flex-1 text-sm text-muted">
+        Prefer to describe it? Try "four nights from Dublin, cycling and a bit of golf" in the AI planner.
+      </p>
+      <OpenChatButton client:load />
+    </div>
+    <Planner client:load network={network} initial={initial} />
+  </section>
+</BaseLayout>

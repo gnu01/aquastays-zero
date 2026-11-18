@@ -1,0 +1,526 @@
+{
+  "nodes": [
+    {
+      "id": "shannon-ree",
+      "name": "Lough Ree Pod",
+      "waterway": "shannon",
+      "waterwayLabel": "Shannon",
+      "phase": "pilot",
+      "status": "comingSoon",
+      "region": "Central Shannon, Lough Ree",
+      "town": "Athlone area",
+      "summary": "The pilot pod: a small cluster of solar-powered houseboats on Lough Ree, sharing one central solar farm.",
+      "houseboatCountTarget": 5,
+      "highlights": [
+        "Island and lakeshore kayaking",
+        "Coarse and game angling stretches",
+        "Greenway cycling into the nearest town"
+      ],
+      "activities": [
+        "fishing-guided",
+        "fishing-bareboat",
+        "kayaking",
+        "cycling",
+        "golf",
+        "stay-put"
+      ],
+      "x": 240,
+      "y": 330,
+      "label": "left"
+    },
+    {
+      "id": "shannon-derg",
+      "name": "Lough Derg Pod",
+      "waterway": "shannon",
+      "waterwayLabel": "Shannon",
+      "phase": "expand",
+      "status": "planned",
+      "region": "Southern Shannon, Lough Derg",
+      "town": "Killaloe area",
+      "summary": "Big-lake scenery at the southern end of the Shannon spine.",
+      "houseboatCountTarget": 5,
+      "highlights": [
+        "Lakeshore cycling and hiking",
+        "Sheltered paddling bays",
+        "Golf within a short electric transfer"
+      ],
+      "activities": [
+        "fishing-guided",
+        "kayaking",
+        "cycling",
+        "golf",
+        "hiking",
+        "stay-put"
+      ],
+      "x": 180,
+      "y": 480,
+      "label": "right"
+    },
+    {
+      "id": "shannon-upper",
+      "name": "Upper Shannon Pod",
+      "waterway": "shannon",
+      "waterwayLabel": "Shannon",
+      "phase": "expand",
+      "status": "planned",
+      "region": "Upper Shannon, Leitrim and Roscommon",
+      "town": "Carrick area",
+      "summary": "Quiet upper-Shannon reaches and the gateway to the Shannon-Erne Waterway.",
+      "houseboatCountTarget": 4,
+      "highlights": [
+        "Gateway to the Shannon-Erne blueway",
+        "Quiet river fishing",
+        "Market-town walking tours"
+      ],
+      "activities": [
+        "fishing-guided",
+        "fishing-bareboat",
+        "kayaking",
+        "walking-tours",
+        "stay-put"
+      ],
+      "x": 210,
+      "y": 220,
+      "label": "left"
+    },
+    {
+      "id": "grand-dublin",
+      "name": "Dublin Basin Pod",
+      "waterway": "grandCanal",
+      "waterwayLabel": "Grand Canal",
+      "phase": "national",
+      "status": "planned",
+      "region": "Grand Canal, Dublin",
+      "town": "Dublin docklands",
+      "summary": "A city-edge pod for arrivals, with greenway links west.",
+      "houseboatCountTarget": 3,
+      "highlights": [
+        "Short electric transfer from Dublin Airport",
+        "City walking tours",
+        "Greenway west along the canal"
+      ],
+      "activities": [
+        "cycling",
+        "walking-tours",
+        "hiking",
+        "stay-put"
+      ],
+      "x": 660,
+      "y": 230,
+      "label": "above"
+    },
+    {
+      "id": "grand-kildare",
+      "name": "Kildare Pod",
+      "waterway": "grandCanal",
+      "waterwayLabel": "Grand Canal",
+      "phase": "expand",
+      "status": "planned",
+      "region": "Grand Canal, Kildare",
+      "town": "Sallins area",
+      "summary": "A commuter-belt escape with towpath greenway and the junction to the Barrow line.",
+      "houseboatCountTarget": 4,
+      "highlights": [
+        "Junction to the Barrow blueway",
+        "Flat towpath cycling",
+        "Golf near the canal"
+      ],
+      "activities": [
+        "cycling",
+        "hiking",
+        "walking-tours",
+        "golf",
+        "stay-put"
+      ],
+      "x": 530,
+      "y": 330,
+      "label": "above"
+    },
+    {
+      "id": "grand-offaly",
+      "name": "Offaly Pod",
+      "waterway": "grandCanal",
+      "waterwayLabel": "Grand Canal",
+      "phase": "expand",
+      "status": "planned",
+      "region": "Grand Canal, west midlands",
+      "town": "Shannon Harbour area",
+      "summary": "Where the Grand Canal meets the Shannon: the interchange between the two systems.",
+      "houseboatCountTarget": 4,
+      "highlights": [
+        "Canal-meets-river junction",
+        "Bog and heritage walking tours",
+        "Towpath cycling east"
+      ],
+      "activities": [
+        "cycling",
+        "hiking",
+        "kayaking",
+        "walking-tours",
+        "stay-put"
+      ],
+      "x": 380,
+      "y": 350,
+      "label": "below"
+    },
+    {
+      "id": "royal-longford",
+      "name": "Longford Pod",
+      "waterway": "royalCanal",
+      "waterwayLabel": "Royal Canal",
+      "phase": "national",
+      "status": "planned",
+      "region": "Royal Canal, Longford",
+      "town": "Clondra area",
+      "summary": "The western end of the Royal Canal, rejoining the Shannon.",
+      "houseboatCountTarget": 3,
+      "highlights": [
+        "Royal Canal terminus at the Shannon",
+        "Quiet canal fishing",
+        "Long-distance greenway finish"
+      ],
+      "activities": [
+        "cycling",
+        "fishing-guided",
+        "hiking",
+        "stay-put"
+      ],
+      "x": 330,
+      "y": 235,
+      "label": "above"
+    },
+    {
+      "id": "royal-maynooth",
+      "name": "Maynooth Pod",
+      "waterway": "royalCanal",
+      "waterwayLabel": "Royal Canal",
+      "phase": "expand",
+      "status": "planned",
+      "region": "Royal Canal, Kildare",
+      "town": "Maynooth area",
+      "summary": "A greenway-led pod on the Royal Canal towpath.",
+      "houseboatCountTarget": 3,
+      "highlights": [
+        "National greenway on the doorstep",
+        "Heritage walking tours",
+        "Easy train-and-transfer access"
+      ],
+      "activities": [
+        "cycling",
+        "hiking",
+        "walking-tours",
+        "stay-put"
+      ],
+      "x": 500,
+      "y": 190,
+      "label": "above"
+    },
+    {
+      "id": "barrow-athy",
+      "name": "Athy Pod",
+      "waterway": "barrow",
+      "waterwayLabel": "Barrow",
+      "phase": "expand",
+      "status": "planned",
+      "region": "Barrow Navigation, Kildare and Carlow",
+      "town": "Athy area",
+      "summary": "The northern gateway to the Barrow Navigation.",
+      "houseboatCountTarget": 3,
+      "highlights": [
+        "Barrow towpath walks",
+        "Self-guided paddling",
+        "Junction to the Grand Canal"
+      ],
+      "activities": [
+        "fishing-bareboat",
+        "kayaking",
+        "hiking",
+        "stay-put"
+      ],
+      "x": 580,
+      "y": 420,
+      "label": "right"
+    },
+    {
+      "id": "barrow-lower",
+      "name": "Lower Barrow Pod",
+      "waterway": "barrow",
+      "waterwayLabel": "Barrow",
+      "phase": "national",
+      "status": "planned",
+      "region": "Lower Barrow valley",
+      "town": "Graiguenamanagh area",
+      "summary": "Wooded river valley scenery on the southern Barrow.",
+      "houseboatCountTarget": 3,
+      "highlights": [
+        "Valley towpath hiking",
+        "Guided river fishing",
+        "Village walking tours"
+      ],
+      "activities": [
+        "fishing-guided",
+        "kayaking",
+        "hiking",
+        "walking-tours",
+        "stay-put"
+      ],
+      "x": 640,
+      "y": 500,
+      "label": "left"
+    },
+    {
+      "id": "erne-lower",
+      "name": "Lower Erne Pod",
+      "waterway": "erne",
+      "waterwayLabel": "Erne",
+      "phase": "national",
+      "status": "planned",
+      "region": "Lower Lough Erne",
+      "town": "Fermanagh north",
+      "summary": "The open lower lake and its islands.",
+      "houseboatCountTarget": 4,
+      "highlights": [
+        "Open-water paddling",
+        "Lakeside golf",
+        "Island heritage trips"
+      ],
+      "activities": [
+        "fishing-guided",
+        "kayaking",
+        "golf",
+        "hiking",
+        "stay-put"
+      ],
+      "x": 230,
+      "y": 50,
+      "label": "right"
+    },
+    {
+      "id": "erne-upper",
+      "name": "Upper Erne Pod",
+      "waterway": "erne",
+      "waterwayLabel": "Erne",
+      "phase": "national",
+      "status": "planned",
+      "region": "Upper Lough Erne",
+      "town": "Fermanagh south",
+      "summary": "Island-studded lakes with strong angling.",
+      "houseboatCountTarget": 4,
+      "highlights": [
+        "Lake island paddling",
+        "Game and coarse angling",
+        "Link from the Shannon-Erne blueway"
+      ],
+      "activities": [
+        "fishing-guided",
+        "fishing-bareboat",
+        "kayaking",
+        "stay-put"
+      ],
+      "x": 300,
+      "y": 130,
+      "label": "right"
+    }
+  ],
+  "edges": [
+    {
+      "a": "barrow-athy",
+      "b": "barrow-lower",
+      "distanceKm": 65,
+      "routeType": "blueway",
+      "transferModes": [
+        "chauffeured",
+        "self-drive",
+        "activity-backdrop"
+      ]
+    },
+    {
+      "a": "erne-upper",
+      "b": "erne-lower",
+      "distanceKm": 45,
+      "routeType": "blueway",
+      "transferModes": [
+        "chauffeured",
+        "self-drive",
+        "activity-backdrop"
+      ]
+    },
+    {
+      "a": "grand-dublin",
+      "b": "royal-maynooth",
+      "distanceKm": 25,
+      "routeType": "greenway",
+      "transferModes": [
+        "chauffeured",
+        "self-drive",
+        "activity-backdrop"
+      ]
+    },
+    {
+      "a": "grand-kildare",
+      "b": "grand-dublin",
+      "distanceKm": 45,
+      "routeType": "greenway",
+      "transferModes": [
+        "chauffeured",
+        "self-drive",
+        "activity-backdrop"
+      ]
+    },
+    {
+      "a": "grand-kildare",
+      "b": "barrow-athy",
+      "distanceKm": 30,
+      "routeType": "blueway",
+      "transferModes": [
+        "chauffeured",
+        "self-drive",
+        "activity-backdrop"
+      ]
+    },
+    {
+      "a": "grand-offaly",
+      "b": "grand-kildare",
+      "distanceKm": 50,
+      "routeType": "both",
+      "transferModes": [
+        "chauffeured",
+        "self-drive",
+        "activity-backdrop"
+      ]
+    },
+    {
+      "a": "royal-maynooth",
+      "b": "royal-longford",
+      "distanceKm": 85,
+      "routeType": "greenway",
+      "transferModes": [
+        "chauffeured",
+        "self-drive",
+        "activity-backdrop"
+      ]
+    },
+    {
+      "a": "shannon-derg",
+      "b": "barrow-lower",
+      "distanceKm": 90,
+      "transferModes": [
+        "chauffeured",
+        "self-drive"
+      ]
+    },
+    {
+      "a": "shannon-ree",
+      "b": "shannon-derg",
+      "distanceKm": 70,
+      "routeType": "blueway",
+      "transferModes": [
+        "chauffeured",
+        "self-drive",
+        "activity-backdrop"
+      ]
+    },
+    {
+      "a": "shannon-ree",
+      "b": "grand-offaly",
+      "distanceKm": 40,
+      "routeType": "both",
+      "transferModes": [
+        "chauffeured",
+        "self-drive",
+        "activity-backdrop"
+      ]
+    },
+    {
+      "a": "shannon-ree",
+      "b": "royal-longford",
+      "distanceKm": 35,
+      "routeType": "blueway",
+      "transferModes": [
+        "chauffeured",
+        "self-drive",
+        "activity-backdrop"
+      ]
+    },
+    {
+      "a": "shannon-upper",
+      "b": "shannon-ree",
+      "distanceKm": 55,
+      "routeType": "both",
+      "transferModes": [
+        "chauffeured",
+        "self-drive",
+        "activity-backdrop"
+      ]
+    },
+    {
+      "a": "shannon-upper",
+      "b": "erne-upper",
+      "distanceKm": 55,
+      "routeType": "both",
+      "transferModes": [
+        "chauffeured",
+        "self-drive",
+        "activity-backdrop"
+      ]
+    }
+  ],
+  "activities": [
+    {
+      "id": "cycling",
+      "name": "Cycling",
+      "category": "cycling",
+      "mode": "either",
+      "summary": "Ride the towpaths and connecting national greenways between pods."
+    },
+    {
+      "id": "fishing-bareboat",
+      "name": "Bareboat & Tackle Hire",
+      "category": "fishing",
+      "mode": "selfGuided",
+      "summary": "Hire an electric boat and tackle, then explore the angling stretches at your own pace — no guide required."
+    },
+    {
+      "id": "fishing-guided",
+      "name": "Guided Fishing Tour",
+      "category": "fishing",
+      "mode": "guided",
+      "summary": "A local guide takes you to the best coarse and game angling stretches along the route, tackle and know-how included."
+    },
+    {
+      "id": "golf",
+      "name": "Golf",
+      "category": "golf",
+      "mode": "selfGuided",
+      "summary": "Courses within easy reach of waterway moorings, bookable as part of your stay."
+    },
+    {
+      "id": "hiking",
+      "name": "Hiking",
+      "category": "hiking",
+      "mode": "either",
+      "summary": "Riverside and canal-side trails for a half-day walk or a longer route between pods."
+    },
+    {
+      "id": "kayaking",
+      "name": "Kayaking",
+      "category": "kayaking",
+      "mode": "either",
+      "summary": "Paddle the blueway trails between pods, solo or with a guide, on Ireland's canals, rivers and lakes."
+    },
+    {
+      "id": "stay-put",
+      "name": "Stay Put",
+      "category": "stayPut",
+      "mode": "selfGuided",
+      "summary": "No activity booked — just the houseboat, the water, and a solar-powered kitchen stocked with local produce."
+    },
+    {
+      "id": "walking-tours",
+      "name": "Walking & Guided Tours",
+      "category": "walkingTour",
+      "mode": "guided",
+      "summary": "Local guides bring the history and wildlife of the waterway towns to life on foot."
+    }
+  ]
+}

@@ -9,9 +9,9 @@ export const SITE_DESCRIPTION =
 export const NAV_LINKS = [
   { href: '/how-it-works', label: 'How It Works' },
   { href: '/pods', label: 'The Network' },
+  { href: '/plan', label: 'Journey Planner' },
   { href: '/activities', label: 'Activities' },
   { href: '/houseboats', label: 'The Houseboat' },
-  { href: '/sustainability', label: 'Sustainability' },
   { href: '/about', label: 'About' },
 ];
 
@@ -19,11 +19,14 @@ export const FOOTER_LINKS = {
   explore: [
     { href: '/how-it-works', label: 'How It Works' },
     { href: '/pods', label: 'The Network' },
+    { href: '/plan', label: 'Journey Planner' },
     { href: '/activities', label: 'Activities' },
     { href: '/transfers', label: 'Transfers' },
+    { href: '/sustainability', label: 'Sustainability' },
     { href: '/roadmap', label: 'Roadmap' },
   ],
   company: [
+    { href: '/about-this-demo', label: 'About this demo' },
     { href: '/about', label: 'About' },
     { href: '/partners', label: 'Partners & Investors' },
     { href: '/faq', label: 'FAQ' },

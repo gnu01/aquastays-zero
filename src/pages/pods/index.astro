@@ -1,11 +1,14 @@
 ---
 import { getCollection } from 'astro:content';
+import NetworkMap from '../../components/islands/NetworkMap';
+import CTAButton from '../../components/common/CTAButton.astro';
 import Hero from '../../components/sections/Hero.astro';
 import PodCard from '../../components/sections/PodCard.astro';
-import SubwayMap from '../../components/sections/SubwayMap.astro';
+import { loadNetwork } from '../../lib/loadNetwork';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 const pods = await getCollection('pods');
+const network = await loadNetwork();
 const byPhase = {
   pilot: pods.filter((p) => p.data.phase === 'pilot'),
   expand: pods.filter((p) => p.data.phase === 'expand'),
@@ -15,34 +18,38 @@ const byPhase = {
 
 <BaseLayout
   title="The Pod Network"
-  description="AquaStays pods, interlinked by blueways and greenways — a traversable network across Ireland's inland waterways."
+  description="A sample AquaStays pod network, interlinked by blueways and greenways across Ireland's inland waterways."
 >
   <Hero
     eyebrow="The Network"
     title="Pods, interlinked by blueway and greenway"
-    subtitle="Each pod is a moored cluster of solar-powered houseboats sharing a central solar farm. Blueways and greenways connect pod to pod — for transport and for the trip itself."
+    subtitle="Each pod is a moored cluster of solar-powered houseboats sharing a central solar farm. Blueways and greenways connect pod to pod, for transport and for the trip itself."
     compact
+    imageSlot="network-backdrop"
   />
 
-  <section class="mx-auto max-w-6xl px-6 py-20">
-    <SubwayMap pods={pods} />
+  <section class="mx-auto max-w-6xl px-6 py-16">
+    <div class="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-black/5 sm:p-10">
+      <NetworkMap network={network} linkNodes />
+    </div>
+    <div class="mt-8 text-center">
+      <CTAButton href="/plan">Plan a journey across the network</CTAButton>
+    </div>
   </section>
 
-  <section class="mx-auto max-w-6xl px-6 pb-20 space-y-16">
+  <section class="mx-auto max-w-6xl space-y-16 px-6 pb-20">
     <div>
       <h2 class="font-serif text-2xl font-semibold text-navy">Pilot</h2>
       <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {byPhase.pilot.map((pod) => <PodCard pod={pod} />)}
       </div>
     </div>
-
     <div>
       <h2 class="font-serif text-2xl font-semibold text-navy">Expand</h2>
       <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {byPhase.expand.map((pod) => <PodCard pod={pod} />)}
       </div>
     </div>
-
     <div>
       <h2 class="font-serif text-2xl font-semibold text-navy">National Network</h2>
       <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

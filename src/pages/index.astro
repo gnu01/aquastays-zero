@@ -1,13 +1,10 @@
 ---
-import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
-import vacationScene from '../assets/images/aquastays-vacation-scene.png';
-import podInterior from '../assets/images/pod-interior-view.jpg';
+import SlotImage from '../components/common/SlotImage.astro';
 import ActivityGrid from '../components/sections/ActivityGrid.astro';
 import CTAButton from '../components/common/CTAButton.astro';
 import Hero from '../components/sections/Hero.astro';
 import PodCard from '../components/sections/PodCard.astro';
-import WaitlistForm from '../components/sections/WaitlistForm.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const activities = (await getCollection('activities')).slice(0, 6);
@@ -30,12 +27,11 @@ const journeySteps = [
     eyebrow="Blueway & Greenway Holidays for Ireland"
     title="Zero-emission vacations, once you land in Ireland"
     subtitle="Solar-powered pods linked pod-to-pod by blueways and greenways — fully electric journeys across Ireland's inland waterways, flights excluded."
-    ctaHref="/waitlist"
-    ctaLabel="Join the Waitlist"
-    secondaryHref="/how-it-works"
-    secondaryLabel="See How It Works"
-    image={vacationScene}
-    imageAlt="Solar-powered AquaStays pods along a canal, with guests kayaking and cycling the towpath"
+    ctaHref="/plan"
+    ctaLabel="Plan a journey"
+    secondaryHref="/pods"
+    secondaryLabel="Explore the network"
+    imageSlot="home-hero"
   />
 
   <section class="mx-auto max-w-6xl px-6 py-20">
@@ -61,9 +57,8 @@ const journeySteps = [
 
   <section class="mx-auto max-w-6xl px-6 pb-20">
     <div class="grid items-center gap-10 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-black/5 md:grid-cols-2 md:p-10">
-      <Image
-        src={podInterior}
-        alt="Inside an AquaStays-style houseboat, living area opening onto a waterside deck with lake views"
+      <SlotImage
+        name="home-vacation-style"
         class="h-72 w-full rounded-2xl object-cover md:h-96"
         widths={[480, 768, 1024]}
         sizes="(max-width: 768px) 100vw, 50vw"
@@ -118,8 +113,16 @@ const journeySteps = [
   </section>
 
   <section class="bg-navy py-20">
-    <div class="mx-auto max-w-2xl px-6">
-      <WaitlistForm />
+    <div class="mx-auto max-w-3xl px-6 text-center text-white">
+      <h2 class="font-serif text-3xl font-semibold md:text-4xl">See the offering working</h2>
+      <p class="mx-auto mt-4 max-w-xl text-white/80">
+        Build a multi-pod, zero-emission itinerary across the sample network, or describe the trip you have in mind
+        and let the AI planner assemble it.
+      </p>
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+        <CTAButton href="/plan">Open the journey planner</CTAButton>
+        <CTAButton href="/about-this-demo" variant="ghost">About this demo</CTAButton>
+      </div>
     </div>
   </section>
 </BaseLayout>

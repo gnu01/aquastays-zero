@@ -1,7 +1,11 @@
 ---
+import { getImage } from 'astro:assets';
+import ChatPanel from '../components/islands/ChatPanel';
+import DemoBanner from '../components/common/DemoBanner.astro';
 import Footer from '../components/common/Footer.astro';
 import Header from '../components/common/Header.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import { resolveSlot } from '../lib/slotImage';
 import '../styles/global.css';
 
 interface Props {
@@ -11,6 +15,9 @@ interface Props {
 
 const { title, description = SITE_DESCRIPTION } = Astro.props;
 const pageTitle = title ? `${title} | ${SITE_TITLE}` : `${SITE_TITLE} — ${SITE_DESCRIPTION}`;
+const avatar = resolveSlot('chat-avatar');
+const avatarSrc =
+  avatar.hasFile && avatar.image ? (await getImage({ src: avatar.image, width: 64, height: 64 })).src : undefined;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 ---
 
@@ -41,10 +48,12 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     />
   </head>
   <body class="flex min-h-screen flex-col bg-light-bg font-sans text-ink antialiased">
+    <DemoBanner />
     <Header />
     <main class="flex-1">
       <slot />
     </main>
     <Footer />
+    <ChatPanel client:idle avatarSrc={avatarSrc} />
   </body>
 </html>

@@ -1,9 +1,5 @@
 ---
-import { Image } from 'astro:assets';
-import podExterior from '../assets/images/pod-exterior-dock.jpg';
-import podInterior from '../assets/images/pod-interior-view.jpg';
-import podKitchen from '../assets/images/pod-kitchen.jpg';
-import podRoofDeck from '../assets/images/pod-roof-deck-view.jpg';
+import SlotImage from '../components/common/SlotImage.astro';
 import Hero from '../components/sections/Hero.astro';
 import PartnerBlock from '../components/sections/PartnerBlock.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -32,9 +28,9 @@ const features = [
 ];
 
 const gallery = [
-  { src: podInterior, alt: 'Living area of an AquaStays houseboat opening onto a waterside deck' },
-  { src: podKitchen, alt: 'Compact all-electric galley inside an AquaStays houseboat' },
-  { src: podRoofDeck, alt: 'View across the marina from an AquaStays houseboat roof deck' },
+  { slot: 'houseboat-interior' as const },
+  { slot: 'houseboat-kitchen' as const },
+  { slot: 'houseboat-deck' as const },
 ];
 ---
 
@@ -50,9 +46,8 @@ const gallery = [
   />
 
   <section class="mx-auto max-w-5xl px-6 py-16">
-    <Image
-      src={podExterior}
-      alt="An AquaStays-style solar-powered houseboat moored at a dock, marina and calm water in the background"
+    <SlotImage
+      name="houseboat-exterior"
       class="w-full rounded-2xl object-cover"
       widths={[640, 1024, 1600]}
       sizes="(max-width: 768px) 100vw, 1024px"
@@ -64,9 +59,8 @@ const gallery = [
     <div class="mt-8 grid gap-4 sm:grid-cols-3">
       {
         gallery.map((image) => (
-          <Image
-            src={image.src}
-            alt={image.alt}
+          <SlotImage
+            name={image.slot}
             class="h-48 w-full rounded-xl object-cover"
             widths={[400, 640]}
             sizes="(max-width: 640px) 100vw, 33vw"

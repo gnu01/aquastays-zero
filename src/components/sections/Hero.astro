@@ -1,7 +1,8 @@
 ---
-import { Image } from 'astro:assets';
-import type { ImageMetadata } from 'astro';
 import CTAButton from '../common/CTAButton.astro';
+import SlotImage from '../common/SlotImage.astro';
+import { resolveSlot } from '../../lib/slotImage';
+import type { SlotId } from '../../data/imagery';
 
 interface Props {
   eyebrow?: string;
@@ -12,8 +13,8 @@ interface Props {
   secondaryHref?: string;
   secondaryLabel?: string;
   compact?: boolean;
-  image?: ImageMetadata;
-  imageAlt?: string;
+  /** Image slot id from src/data/imagery.ts */
+  imageSlot?: SlotId;
 }
 
 const {
@@ -25,9 +26,12 @@ const {
   secondaryHref,
   secondaryLabel,
   compact = false,
-  image,
-  imageAlt = '',
+  imageSlot,
 } = Astro.props;
+
+const resolved = imageSlot ? resolveSlot(imageSlot) : undefined;
+const image = resolved?.image;
+const illustrative = Boolean(image && resolved?.slot.illustrative);
 ---
 
 <section
@@ -39,11 +43,18 @@ const {
   {
     image ? (
       <>
-        <Image src={image} alt={imageAlt} class="absolute inset-0 h-full w-full object-cover" />
+        <SlotImage name={imageSlot!} bare class="absolute inset-0 h-full w-full object-cover" alt="" />
         <div class="absolute inset-0 bg-gradient-to-t from-navy-dark via-navy/80 to-navy/50" />
       </>
     ) : (
       <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,var(--color-teal)_0%,transparent_55%)] opacity-40" />
+    )
+  }
+  {
+    illustrative && (
+      <span class="absolute bottom-3 right-4 z-10 rounded-full bg-navy-dark/70 px-3 py-1 text-[11px] font-medium text-white backdrop-blur">
+        Illustrative
+      </span>
     )
   }
   <div class="relative mx-auto max-w-4xl px-6 text-center">

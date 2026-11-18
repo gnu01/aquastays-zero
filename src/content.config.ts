@@ -11,8 +11,17 @@ const pods = defineCollection({
     phase: z.enum(['pilot', 'expand', 'national']),
     status: z.enum(['planned', 'comingSoon', 'live']),
     region: z.string(),
+    town: z.string(),
     summary: z.string(),
-    heroImage: z.string().optional(),
+    // Prototype data: everything on the demo network is illustrative.
+    dummy: z.boolean().default(true),
+    // Stylised (non-geographic) position on the network diagram.
+    mapPosition: z.object({
+      x: z.number(),
+      y: z.number(),
+      label: z.enum(['above', 'below', 'left', 'right']).default('above'),
+    }),
+    highlights: z.array(z.string()).default([]),
     houseboatCountTarget: z.number().int().positive(),
     sharedServices: z.array(z.object({ icon: z.string(), label: z.string() })).default([]),
     activities: z.array(reference('activities')).default([]),

@@ -1,6 +1,5 @@
 ---
-import { Image } from 'astro:assets';
-import podRoofDeck from '../assets/images/pod-roof-deck-view.jpg';
+import SlotImage from '../components/common/SlotImage.astro';
 import Hero from '../components/sections/Hero.astro';
 import PartnerBlock from '../components/sections/PartnerBlock.astro';
 import CTAButton from '../components/common/CTAButton.astro';
@@ -59,9 +58,8 @@ const steps = [
       }
     </div>
 
-    <Image
-      src={podRoofDeck}
-      alt="View across a marina from an AquaStays-style pod roof deck"
+    <SlotImage
+      name="houseboat-deck"
       class="my-10 h-64 w-full rounded-2xl object-cover md:h-80"
       widths={[640, 1024, 1600]}
       sizes="(max-width: 768px) 100vw, 1024px"

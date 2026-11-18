@@ -1,0 +1,76 @@
+---
+import { Image } from 'astro:assets';
+import { resolveSlot } from '../../lib/slotImage';
+import type { SlotId } from '../../data/imagery';
+
+interface Props {
+  /** Image slot id from src/data/imagery.ts */
+  name: SlotId;
+  class?: string;
+  sizes?: string;
+  widths?: number[];
+  /** Show the "Illustrative" tag for concept/partner imagery */
+  showTag?: boolean;
+  /** Render without own wrapper (e.g. absolutely-positioned hero background) */
+  bare?: boolean;
+  alt?: string;
+}
+
+const {
+  name: slotId,
+  class: className = '',
+  sizes,
+  widths = [640, 1024, 1600],
+  showTag = true,
+  bare = false,
+  alt,
+} = Astro.props;
+
+const { slot, image } = resolveSlot(slotId);
+// Never ask the image service to upscale beyond the source width.
+const usableWidths = image ? widths.filter((w) => w <= image.width) : [];
+const imgAlt = alt ?? slot.alt;
+const tag = showTag && slot.illustrative;
+---
+
+{
+  image ? (
+    bare ? (
+      <Image
+        src={image}
+        alt={imgAlt}
+        class={className}
+        {...(usableWidths.length > 0 && sizes ? { widths: usableWidths, sizes } : {})}
+      />
+    ) : (
+      <div class="relative">
+        <Image
+          src={image}
+          alt={imgAlt}
+          class={className}
+          {...(usableWidths.length > 0 && sizes ? { widths: usableWidths, sizes } : {})}
+        />
+        {tag && (
+          <span class="absolute bottom-3 right-3 rounded-full bg-navy-dark/70 px-3 py-1 text-[11px] font-medium text-white backdrop-blur">
+            Illustrative
+          </span>
+        )}
+      </div>
+    )
+  ) : (
+    <div
+      class:list={[
+        'relative flex items-center justify-center overflow-hidden bg-gradient-to-br from-navy via-teal to-green text-center text-white',
+        className,
+      ]}
+      role="img"
+      aria-label={imgAlt}
+      data-slot={slot.id}
+    >
+      <div class="px-6">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-gold">Image to come</p>
+        {slot.brief && <p class="mt-2 text-sm text-white/80">{slot.brief}</p>}
+      </div>
+    </div>
+  )
+}

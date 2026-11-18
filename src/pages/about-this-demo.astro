@@ -1,0 +1,98 @@
+---
+import Hero from '../components/sections/Hero.astro';
+import PartnerBlock from '../components/sections/PartnerBlock.astro';
+import CTAButton from '../components/common/CTAButton.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const real = [
+  {
+    icon: 'ic_pod' as const,
+    title: 'The product concept',
+    body: 'Pods (moored clusters of solar-powered houseboats with shared solar, charging and water treatment) linked by blueways and greenways into a traversable network.',
+  },
+  {
+    icon: 'ic_electrified_journey' as const,
+    title: 'The journey logic',
+    body: 'The planner builds multi-pod itineraries from a network graph: blueway and greenway links, transfer options, activities per pod, and an emissions comparison. It is the same logic a live service would run.',
+  },
+  {
+    icon: 'ic_greenblue' as const,
+    title: 'The AI assistant',
+    body: 'A Claude-powered assistant turns plain-language requests into itineraries on the planner. If the AI service is unavailable it falls back to a scripted mode, labelled "Demo mode".',
+  },
+];
+
+const dummy = [
+  {
+    icon: 'ic_location' as const,
+    title: 'Pod locations and names',
+    body: 'Twelve illustrative pods across the Shannon, Grand Canal, Royal Canal, Barrow and Erne. Names refer to regions only; no sites, moorings or approvals are implied.',
+  },
+  {
+    icon: 'ic_roadmap' as const,
+    title: 'Distances, times and links',
+    body: 'Route distances, speeds and which links are blueway, greenway or road are placeholders, not surveyed data.',
+  },
+  {
+    icon: 'ic_economy' as const,
+    title: 'Prices and availability',
+    body: 'There is no live pricing, inventory or booking. Imagery is marked "Illustrative" where it is concept or partner-build material.',
+  },
+];
+
+const plugIn = [
+  {
+    icon: 'ic_anchor' as const,
+    title: 'Waterways Ireland',
+    body: 'Navigation, mooring and foreshore data, lock and towpath status, and blueway/greenway route geometry would replace the placeholder links.',
+  },
+  {
+    icon: 'ic_greenblue' as const,
+    title: 'Tourism Ireland',
+    body: 'Attractions, accommodation partners, itineraries and market segments would feed activities, highlights and positioning.',
+  },
+  {
+    icon: 'ic_charging' as const,
+    title: 'Mobility and energy partners',
+    body: 'EV hire, charging and boat-hire partners would supply real transfer options and live availability.',
+  },
+];
+---
+
+<BaseLayout
+  title="About this Demo"
+  description="What is real and what is illustrative in the AquaStays Zero sample offering for Tourism Ireland and Waterways Ireland."
+>
+  <Hero
+    eyebrow="Sample offering"
+    title="A working prototype, built to be tested with you"
+    subtitle="AquaStays Zero is a sample offering for Tourism Ireland and Waterways Ireland: a dummy pod network, a journey planner and an AI itinerary assistant."
+    compact
+  />
+
+  <section class="mx-auto max-w-5xl px-6 py-16">
+    <h2 class="font-serif text-3xl font-semibold text-navy">What is real</h2>
+    <div class="mt-8 space-y-6">
+      {real.map((item) => <PartnerBlock icon={item.icon} title={item.title}>{item.body}</PartnerBlock>)}
+    </div>
+
+    <h2 class="mt-16 font-serif text-3xl font-semibold text-navy">What is illustrative</h2>
+    <div class="mt-8 space-y-6">
+      {dummy.map((item) => <PartnerBlock icon={item.icon} title={item.title}>{item.body}</PartnerBlock>)}
+    </div>
+
+    <h2 class="mt-16 font-serif text-3xl font-semibold text-navy">Where your data would plug in</h2>
+    <div class="mt-8 space-y-6">
+      {plugIn.map((item) => <PartnerBlock icon={item.icon} title={item.title}>{item.body}</PartnerBlock>)}
+    </div>
+
+    <div class="mt-14 rounded-2xl bg-navy px-8 py-10 text-center text-white">
+      <p class="font-serif text-2xl font-semibold">Try it</p>
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-4">
+        <CTAButton href="/plan">Open the journey planner</CTAButton>
+        <CTAButton href="/pods" variant="ghost">Explore the network</CTAButton>
+        <CTAButton href="/partners" variant="ghost">Partnership ask</CTAButton>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
