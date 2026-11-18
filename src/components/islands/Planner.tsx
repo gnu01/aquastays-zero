@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import NetworkMap from './NetworkMap';
-import type { Network } from '../../lib/network';
+import { shortName, type Network } from '../../lib/network';
 import {
   INTEREST_OPTIONS,
   MAX_NIGHTS,
@@ -53,7 +53,7 @@ export default function Planner({ network, initial }: Props) {
   }, [input]);
 
   const result = useMemo(() => planJourney(network, input), [network, input]);
-  const nodeName = (id: string) => network.nodes.find((n) => n.id === id)?.name ?? id;
+  const nodeName = (id: string) => shortName(network.nodes.find((n) => n.id === id)?.name ?? id);
 
   // Changing start, finish or total nights invalidates any custom stay lengths.
   const update = (patch: Partial<PlannerInput>) =>
@@ -114,7 +114,7 @@ export default function Planner({ network, initial }: Props) {
           >
             {network.nodes.map((n) => (
               <option key={n.id} value={n.id}>
-                {n.name}
+                {shortName(n.name)}
               </option>
             ))}
           </select>
@@ -135,7 +135,7 @@ export default function Planner({ network, initial }: Props) {
               .filter((n) => n.id !== input.start)
               .map((n) => (
                 <option key={n.id} value={n.id}>
-                  {n.name}
+                  {shortName(n.name)}
                 </option>
               ))}
           </select>
@@ -231,12 +231,12 @@ export default function Planner({ network, initial }: Props) {
             </div>
 
             <div class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-black/5">
-              <NetworkMap network={network} route={result.route} />
+              <NetworkMap network={network} route={result.route} shortLabels />
             </div>
 
             <div class="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-black/5">
               <div class="flex flex-wrap items-center justify-between gap-3">
-                <h3 class="font-serif text-lg font-semibold text-navy">Nights at each pod</h3>
+                <h3 class="font-serif text-lg font-semibold text-navy">Nights at each location (pod)</h3>
                 {input.route && (
                   <button type="button" onClick={resetStops} class="text-xs font-medium text-teal underline">
                     Reset to suggested
@@ -244,7 +244,7 @@ export default function Planner({ network, initial }: Props) {
                 )}
               </div>
               <p class="mt-1 text-xs text-muted">
-                Total {result.input.nights} nights ({MIN_NIGHTS} to {MAX_NIGHTS}). Add a night to one pod and the
+                Total {result.input.nights} nights ({MIN_NIGHTS} to {MAX_NIGHTS}). Add a night to one location and the
                 total grows; take one from another to keep it the same.
               </p>
               <ul class="mt-3 divide-y divide-black/5">

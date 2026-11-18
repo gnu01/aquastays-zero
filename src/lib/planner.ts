@@ -4,7 +4,7 @@
 // All data is the illustrative prototype network. Distances, speeds and the
 // emissions comparison are placeholders for a real data feed.
 
-import { neighbours, type Network, type NetEdge, type NetNode, type RouteType } from './network';
+import { neighbours, shortName, type Network, type NetEdge, type NetNode, type RouteType } from './network';
 
 export type TravelStyle = 'active' | 'mixed' | 'comfort';
 
@@ -299,10 +299,10 @@ export function planJourney(net: Network, rawInput: PlannerInput): Itinerary | {
     const stop = stops.find((s) => d >= s.arriveDay && d < s.departDay) ?? stops[stops.length - 1];
     const node = nodeById.get(stop.podId)!;
     const leg = legs.find((l) => l.day === d);
-    if (d === 1) lines.push(`Arrive at ${node.name} (${node.town}) and settle into your houseboat.`);
+    if (d === 1) lines.push(`Arrive at ${shortName(node.name)} (${node.town}) and settle into your houseboat.`);
     if (leg) {
       const to = nodeById.get(leg.to)!;
-      lines.push(`Travel to ${to.name}: ${leg.note}, ${leg.distanceKm} km, about ${leg.hours} h.`);
+      lines.push(`Travel to ${shortName(to.name)}: ${leg.note}, ${leg.distanceKm} km, about ${leg.hours} h.`);
     }
     const here = leg ? nodeById.get(leg.to)! : node;
     const stopHere = leg ? stops.find((s) => s.podId === leg.to)! : stop;
@@ -315,15 +315,15 @@ export function planJourney(net: Network, rawInput: PlannerInput): Itinerary | {
             ? ` Produce box from ${endStop(act.provider.name)}`
             : ` With ${endStop(act.provider.name)}`
           : '';
-        lines.push(`${here.name}: ${act.name}.${withWho}`);
+        lines.push(`${shortName(here.name)}: ${act.name}.${withWho}`);
       }
-      lines.push(`Night at ${here.name}.`);
+      lines.push(`Night at ${shortName(here.name)}.`);
     } else {
-      lines.push(`Check out of ${node.name}. Return home; flights are the only leg outside the zero-emission claim.`);
+      lines.push(`Check out of ${shortName(node.name)}. Return home; flights are the only leg outside the zero-emission claim.`);
     }
     days.push({
       day: d,
-      title: d === input.nights + 1 ? 'Depart' : leg ? `Move to ${nodeById.get(leg.to)!.name}` : `At ${node.name}`,
+      title: d === input.nights + 1 ? 'Depart' : leg ? `Move to ${shortName(nodeById.get(leg.to)!.name)}` : `At ${shortName(node.name)}`,
       lines,
     });
   }

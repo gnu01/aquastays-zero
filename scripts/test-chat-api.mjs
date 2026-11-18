@@ -43,7 +43,7 @@ r = await handleChat({
 });
 check('tool loop returns reply + sanitised plan', r.status === 200 && r.json.reply === 'Here is your trip.' && r.json.plan?.start === 'grand-dublin' && r.json.plan.nights === 7 && r.json.plan.style === 'mixed' && r.json.plan.interests.length === 1, JSON.stringify(r.json.plan));
 const toolResult = calls[1].body.messages.at(-1).content[0];
-check('tool_result contains real planner output', toolResult.type === 'tool_result' && toolResult.content.includes('Dublin Basin Pod'));
+check('tool_result contains real planner output', toolResult.type === 'tool_result' && toolResult.content.includes('Dublin Basin'));
 
 // 3. Planner error is reported to the model, no plan returned
 calls.length = 0;

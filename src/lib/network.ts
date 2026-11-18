@@ -56,6 +56,9 @@ export type Network = {
   activities: ActivityInfo[];
 };
 
+/** Display name for a location in the planner: drops the trailing word "Pod". */
+export const shortName = (name: string): string => name.replace(/\s+Pod$/i, '');
+
 export const WATERWAY_LABELS: Record<string, string> = {
   shannon: 'Shannon',
   grandCanal: 'Grand Canal',

@@ -1,4 +1,4 @@
-import type { Network, NetNode, RouteType } from '../../lib/network';
+import { shortName, type Network, type NetNode, type RouteType } from '../../lib/network';
 
 const ROUTE_COLOR: Record<RouteType, string> = {
   blueway: 'var(--color-teal)',
@@ -15,6 +15,8 @@ type Props = {
   onSelect?: (id: string) => void;
   /** Wrap nodes in links to /pods/<id> (for static pages) */
   linkNodes?: boolean;
+  /** Drop the trailing "Pod" from labels (used in the journey planner) */
+  shortLabels?: boolean;
 };
 
 function labelPos(n: NetNode) {
@@ -39,7 +41,7 @@ function Legend({ color, label, faded }: { color: string; label: string; faded?:
   );
 }
 
-export default function NetworkMap({ network, route, selected, onSelect, linkNodes }: Props) {
+export default function NetworkMap({ network, route, selected, onSelect, linkNodes, shortLabels }: Props) {
   const byId = new Map(network.nodes.map((n) => [n.id, n]));
   const routeEdges = new Set<string>();
   if (route && route.length > 1) {
@@ -108,7 +110,7 @@ export default function NetworkMap({ network, route, selected, onSelect, linkNod
                 fill="var(--color-navy)"
                 style="font-family:Inter,system-ui,sans-serif"
               >
-                {n.name}
+                {shortLabels ? shortName(n.name) : n.name}
               </text>
             </g>
           );

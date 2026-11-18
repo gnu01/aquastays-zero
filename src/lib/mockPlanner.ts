@@ -2,7 +2,7 @@
 // Claude-backed API (/api/chat) is unavailable, so the demo never dies in the room.
 // Deterministic keyword parsing over the same planner engine and network data.
 
-import type { Network } from './network';
+import { shortName, type Network } from './network';
 import { clampNights, isError, planJourney, type PlannerInput, type TravelStyle } from './planner';
 
 export type ChatMessage = { role: 'user' | 'assistant'; content: string };
@@ -99,7 +99,7 @@ export function parseRequest(text: string, net: Network, previous?: PlannerInput
 function describe(plan: PlannerInput, net: Network): string {
   const r = planJourney(net, plan);
   if (isError(r)) return r.error;
-  const name = (id: string) => net.nodes.find((n) => n.id === id)?.name ?? id;
+  const name = (id: string) => shortName(net.nodes.find((n) => n.id === id)?.name ?? id);
   const SHORT = { 'electric-boat': 'electric boat', cycle: 'bike', 'ev-chauffeured': 'chauffeured EV', 'ev-self-drive': 'self-drive EV' } as const;
   const legBits = r.legs.map((l) => `${name(l.from)} to ${name(l.to)} (${l.distanceKm} km by ${SHORT[l.method]})`);
   return (
