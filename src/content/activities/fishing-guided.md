@@ -3,6 +3,7 @@ name: Guided Fishing Tour
 category: fishing
 mode: guided
 summary: A local guide takes you to the best coarse and game angling stretches along the route, tackle and know-how included.
+video: fishing-guided
 durationOptions:
   - Half day
   - Full day

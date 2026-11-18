@@ -3,6 +3,7 @@ name: Golf
 category: golf
 mode: selfGuided
 summary: Courses within easy reach of waterway moorings, bookable as part of your stay.
+video: golf
 durationOptions:
   - Half day
   - Full day

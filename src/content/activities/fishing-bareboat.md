@@ -3,6 +3,7 @@ name: Bareboat & Tackle Hire
 category: fishing
 mode: selfGuided
 summary: Hire an electric boat and tackle, then explore the angling stretches at your own pace — no guide required.
+video: fishing-bareboat
 durationOptions:
   - Half day
   - Full day

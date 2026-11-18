@@ -3,6 +3,7 @@ name: Hiking
 category: hiking
 mode: either
 summary: Riverside and canal-side trails for a half-day walk or a longer route between pods.
+video: hiking
 durationOptions:
   - 2 hours
   - Half day

@@ -56,6 +56,8 @@ const activities = defineCollection({
     category: z.enum(['fishing', 'kayaking', 'cycling', 'hiking', 'golf', 'walkingTour', 'stayPut']),
     mode: z.enum(['selfGuided', 'guided', 'either']),
     summary: z.string(),
+    // Basename of a looping background clip in public/videos (mp4 + jpg poster)
+    video: z.string().optional(),
     durationOptions: z.array(z.string()).default([]),
     seasonality: z.string().optional(),
     equipmentProvided: z.array(z.string()).default([]),

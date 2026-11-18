@@ -29,7 +29,13 @@ const modeLabels: Record<string, string> = {
 ---
 
 <BaseLayout title={activity.data.name} description={activity.data.summary}>
-  <Hero eyebrow={modeLabels[activity.data.mode]} title={activity.data.name} subtitle={activity.data.summary} compact />
+  <Hero
+    eyebrow={modeLabels[activity.data.mode]}
+    title={activity.data.name}
+    subtitle={activity.data.summary}
+    video={activity.data.video}
+    compact
+  />
 
   <section class="mx-auto max-w-3xl px-6 py-16">
     <div class="flex h-14 w-14 items-center justify-center rounded-full bg-white shadow-sm ring-1 ring-black/5">

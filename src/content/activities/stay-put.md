@@ -3,6 +3,7 @@ name: Stay Put
 category: stayPut
 mode: selfGuided
 summary: No activity booked — just the houseboat, the water, and a solar-powered kitchen stocked with local produce.
+video: stay-put
 durationOptions:
   - As long as you like
 equipmentProvided: []

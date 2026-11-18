@@ -3,6 +3,7 @@ name: Cycling
 category: cycling
 mode: either
 summary: Ride the towpaths and connecting national greenways between pods.
+video: cycling
 durationOptions:
   - 2 hours
   - Half day

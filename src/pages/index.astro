@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import SlotImage from '../components/common/SlotImage.astro';
+import Icon from '../components/common/Icon.astro';
 import ActivityGrid from '../components/sections/ActivityGrid.astro';
 import CTAButton from '../components/common/CTAButton.astro';
 import Hero from '../components/sections/Hero.astro';
@@ -13,12 +14,12 @@ const pods = (await getCollection('pods')).sort((a, b) => phaseOrder[a.data.phas
 const pilotPod = pods.find((p) => p.data.phase === 'pilot');
 
 const journeySteps = [
-  { title: 'Land in Ireland', desc: 'Fly into Dublin or Shannon. Flights are the only leg not on our books.' },
-  { title: 'Collect an electric car', desc: 'Airport-to-waterway transfer, arranged through partner EV hire operators.' },
-  { title: 'Check into a solar-powered houseboat', desc: "Your berth within a pod, running on its shared solar farm." },
-  { title: 'Choose your activity', desc: 'Fishing, kayaking, cycling, hiking, golf, guided tours — or just stay put.' },
-  { title: 'Move pod to pod, electrically', desc: 'Chauffeured, self-drive, or paddle/cycle the blueway or greenway that links them.' },
-  { title: 'Fly home', desc: 'Zero tailpipe emissions across every mile on Irish soil and water.' },
+  { icon: 'ic_plane' as const, title: 'Land in Ireland', desc: 'Fly into Dublin or Shannon. Flights are the only leg not on our books.' },
+  { icon: 'ic_car' as const, title: 'Collect an electric car', desc: 'Airport-to-waterway transfer, arranged through partner EV hire operators.' },
+  { icon: 'ic_pod' as const, title: 'Check into a solar-powered houseboat', desc: "Your berth within a pod, running on its shared solar farm." },
+  { icon: 'ic_cycling' as const, title: 'Choose your activity', desc: 'Fishing, kayaking, cycling, hiking, golf, guided tours — or just stay put.' },
+  { icon: 'ic_electrified_journey' as const, title: 'Move pod to pod, electrically', desc: 'Chauffeured, self-drive, or paddle/cycle the blueway or greenway that links them.' },
+  { icon: 'ic_plane' as const, flip: true, title: 'Fly home', desc: 'Zero tailpipe emissions across every mile on Irish soil and water.' },
 ];
 ---
 
@@ -40,13 +41,16 @@ const journeySteps = [
       <p class="mt-4 text-muted">Every mile on Irish soil and water, fully electric.</p>
     </div>
 
-    <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <div class="mt-12 grid auto-rows-fr gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {
         journeySteps.map((step, i) => (
-          <div class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-black/5">
-            <span class="flex h-8 w-8 items-center justify-center rounded-full bg-teal/10 text-sm font-semibold text-teal">
-              {i + 1}
-            </span>
+          <div class="flex h-full flex-col rounded-2xl bg-white p-6 shadow-sm ring-1 ring-black/5">
+            <div class="flex items-start justify-between">
+              <span class="flex h-8 w-8 items-center justify-center rounded-full bg-teal/10 text-sm font-semibold text-teal">
+                {i + 1}
+              </span>
+              <Icon name={step.icon} alt="" size={52} class={step.flip ? '-scale-x-100' : ''} />
+            </div>
             <h3 class="mt-4 font-serif text-lg font-semibold text-navy">{step.title}</h3>
             <p class="mt-2 text-sm text-muted">{step.desc}</p>
           </div>

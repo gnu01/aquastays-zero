@@ -3,6 +3,7 @@ name: Walking & Guided Tours
 category: walkingTour
 mode: guided
 summary: Local guides bring the history and wildlife of the waterway towns to life on foot.
+video: walking-tours
 durationOptions:
   - 1.5 hours
   - Half day
